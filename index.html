@@ -1,709 +1,395 @@
-<title>Perfil Comportamental TechLoc</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Candidatos TechLoc</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  :root {
-    --bg: #eef3f9;
-    --surface: #ffffff;
-    --surface-2: #e3edf7;
-    --border: #cddcec;
-    --text: #0c2a47;
-    --text-muted: #5c7793;
-    --accent: #0068b8;
-    --accent-strong: #003c73;
-    --accent-2: #2f9ad1;
-    --accent-2-strong: #0068b8;
-    --success: #217a49;
-    --success-bg: #e4f5ea;
-    --warning: #a2680f;
-    --warning-bg: #fbf1de;
-    --danger: #b13636;
-    --danger-bg: #fbe9e9;
-    --focus: #0068b8;
-    color-scheme: light;
+  :root{
+    --primary:#14599E; --primary-dark:#0A3457; --primary-soft:#E4EEF8;
+    --accent:#14B8AE; --accent-dark:#0C8F87;
+    --bg:#EEF3F9; --surface:#FFFFFF; --surface-2:#F6F9FC;
+    --text:#152233; --text-muted:#5B6B80; --border:#DEE6F0;
+    --danger:#D8465B; --danger-soft:#FBEAED; --success:#1E9E6B; --success-soft:#E7F6EF;
+    --radius:16px; --shadow:0 8px 28px -12px rgba(20,45,80,.22);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #071b2e;
-      --surface: #0d2740;
-      --surface-2: #123252;
-      --border: #1f4568;
-      --text: #eaf2fa;
-      --text-muted: #8fadc7;
-      --accent: #5cb0e8;
-      --accent-strong: #9ed3f5;
-      --accent-2: #3f8fd1;
-      --accent-2-strong: #7bc0ea;
-      --success: #6bcf97;
-      --success-bg: #123321;
-      --warning: #e2b463;
-      --warning-bg: #3a2c11;
-      --danger: #ef9494;
-      --danger-bg: #3a1c1c;
-      --focus: #5cb0e8;
-      color-scheme: dark;
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --primary:#5B9BDA; --primary-dark:#DCE9F8; --primary-soft:#132539;
+      --accent:#3BD6CB; --accent-dark:#7BE6DE;
+      --bg:#0E151F; --surface:#161F2C; --surface-2:#1D2836;
+      --text:#E7EDF5; --text-muted:#96A5B8; --border:#2A3648;
+      --danger:#F17E8D; --danger-soft:#3A1E24; --success:#5FCB9C; --success-soft:#183226;
+      --shadow:0 8px 28px -12px rgba(0,0,0,.5);
     }
   }
-  :root[data-theme="dark"] {
-    --bg: #071b2e;
-    --surface: #0d2740;
-    --surface-2: #123252;
-    --border: #1f4568;
-    --text: #eaf2fa;
-    --text-muted: #8fadc7;
-    --accent: #5cb0e8;
-    --accent-strong: #9ed3f5;
-    --accent-2: #3f8fd1;
-    --accent-2-strong: #7bc0ea;
-    --success: #6bcf97;
-    --success-bg: #123321;
-    --warning: #e2b463;
-    --warning-bg: #3a2c11;
-    --danger: #ef9494;
-    --danger-bg: #3a1c1c;
-    --focus: #5cb0e8;
-    color-scheme: dark;
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg);
+    background-image:linear-gradient(180deg, rgba(20,89,158,.06), transparent 380px);
+    color:var(--text); font-family:'Inter',system-ui,sans-serif; font-size:14px;
+    padding-inline:16px; padding-block:28px;
   }
+  h1,h2,h3{font-family:'Sora',system-ui,sans-serif; text-wrap:balance; margin:0;}
+  ::selection{background:var(--accent); color:#fff;}
+  .wrap{max-width:640px; margin:0 auto;}
+  .brandbar{
+    background:#FFFFFF; border:1px solid var(--border); border-bottom:3px solid var(--primary);
+    border-radius:var(--radius); padding:16px 20px; display:flex; align-items:center;
+    justify-content:space-between; gap:14px; flex-wrap:wrap; box-shadow:var(--shadow);
+  }
+  .brandbar img{width:180px; height:auto; display:block;}
+  .brandbar .selo{
+    font-family:'Sora',sans-serif; font-weight:700; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+    color:#14599E; background:#E4EEF8; padding:7px 13px; border-radius:99px; white-space:nowrap;
+  }
+  @media (max-width:430px){
+    .brandbar{padding:14px 16px;} .brandbar img{width:145px;}
+    .brandbar .selo{font-size:.64rem; padding:6px 10px;}
+  }
+  .progress-shell{margin-top:16px;}
+  .progress-track{height:8px; background:var(--border); border-radius:99px; overflow:hidden;}
+  .progress-fill{height:100%; background:linear-gradient(90deg,var(--primary),var(--accent)); border-radius:99px; transition:width .35s ease; width:0%;}
+  .progress-label{display:flex; justify-content:space-between; font-size:.78rem; color:var(--text-muted); margin-top:7px;}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px 24px; margin-top:16px; box-shadow:var(--shadow);}
+  @media (max-width:480px){ .card{padding:20px 16px;} }
+  .step{display:flex; flex-direction:column; gap:18px;}
+  .step h2{font-size:1.28rem; color:var(--text);}
+  .step .lede{color:var(--text-muted); font-size:.93rem; line-height:1.55; margin:0;}
+  .eyebrow{font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-dark);}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{font-size:.86rem; font-weight:600;}
+  select{
+    font:inherit; padding:11px 13px; border-radius:10px; border:1.5px solid var(--border);
+    background:var(--surface-2); color:var(--text); width:100%;
+  }
+  select:focus, button:focus-visible, .option:focus-within{outline:2px solid var(--accent); outline-offset:1px;}
+  select.invalid{border-color:var(--danger);}
+  .error-msg{font-size:.78rem; color:var(--danger); display:none;}
+  .error-msg.show{display:block;}
+  .question{border-top:1px solid var(--border); padding-top:16px;}
+  .question:first-of-type{border-top:none; padding-top:0;}
+  .question .qtext{font-weight:600; font-size:.94rem; margin-bottom:10px;}
+  .options{display:flex; flex-direction:column; gap:8px;}
+  .option{
+    display:flex; align-items:flex-start; gap:10px; border:1.5px solid var(--border); border-radius:10px;
+    padding:10px 12px; cursor:pointer; background:var(--surface-2);
+    transition:border-color .15s ease, background .15s ease; font-size:.88rem;
+  }
+  .option:hover{border-color:var(--primary);}
+  .option input{margin-top:3px; accent-color:var(--primary); flex-shrink:0;}
+  .option.checked{border-color:var(--primary); background:var(--primary-soft);}
+  .nav-row{display:flex; justify-content:space-between; gap:12px; margin-top:6px;}
+  button.btn{
+    font:inherit; font-weight:700; font-size:.92rem; padding:12px 20px; border-radius:10px; border:none; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  }
+  .btn-primary{background:var(--primary); color:#fff;}
+  .btn-primary:hover{background:var(--primary-dark);}
+  .btn-ghost{background:transparent; color:var(--text-muted); border:1.5px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--primary); color:var(--primary);}
+  .icon-badge{width:52px; height:52px; border-radius:14px; background:var(--primary-soft); color:var(--primary); display:flex; align-items:center; justify-content:center;}
+  .icon-badge.success{background:var(--success-soft); color:var(--success);}
+  .fine-print{font-size:.76rem; color:var(--text-muted); line-height:1.6; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin:0;}
+  footer.foot{text-align:center; font-size:.76rem; color:var(--text-muted); margin-top:18px;}
+  .link-btn{background:none; border:none; color:var(--text-muted); font:inherit; font-size:.76rem; cursor:pointer; padding:0; text-decoration:underline;}
+  /* modo validação (gestores): mostra pontos e tipo da pergunta. Desligado por padrão. */
+  .pts,.tag{display:none;}
+  .val .pts{display:inline-block; margin-left:auto; font-size:.7rem; font-weight:700; color:var(--accent-dark); background:var(--success-soft); border-radius:99px; padding:2px 8px; white-space:nowrap;}
+  .val .tag{display:inline-block; font-size:.68rem; font-weight:700; border-radius:99px; padding:2px 9px; margin-left:6px; background:var(--primary-soft); color:var(--primary);}
+  .summary-row{display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); font-size:.86rem;}
+  .summary-row .k{color:var(--text-muted);} .summary-row .v{font-weight:600; text-align:right; max-width:60%;}
+  .score{font-family:'Sora',sans-serif; font-size:2rem; font-weight:700; color:var(--primary);}
+  [hidden]{display:none!important;}
+  input[type=text], input[type=email], input[type=tel]{
+    font:inherit; padding:11px 13px; border-radius:10px; border:1.5px solid var(--border);
+    background:var(--surface-2); color:var(--text); width:100%;
+  }
+  input:focus{outline:2px solid var(--accent); outline-offset:1px;}
+  input.invalid{border-color:var(--danger);}
+  .field .hint{font-size:.76rem; color:var(--text-muted);}
+  .vagas-meta{font-size:.8rem; color:var(--text-muted); display:flex; align-items:center; gap:6px; margin-top:2px;}
 
-  * { box-sizing: border-box; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Public Sans", -apple-system, "Segoe UI", sans-serif;
-    line-height: 1.5;
-  }
-  h1, h2, h3, .display {
-    font-family: "Sora", "Public Sans", sans-serif;
-    text-wrap: balance;
-    color: var(--text);
-    margin: 0;
-  }
-  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-
-  .wrap {
-    max-width: 720px;
-    margin: 0 auto;
-    padding-inline: 20px;
-    padding-block: 28px 64px;
-  }
-
-  /* --- top bar --- */
-  .topbar {
-    position: sticky;
-    top: env(safe-area-inset-top, 0px);
-    z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    margin-inline: calc(-1 * 20px);
-    padding: 12px 20px;
-  }
-  .topbar-inner { max-width: 680px; margin: 0 auto; }
-  .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .brand-badge {
-    width: 40px; height: 40px; border-radius: 8px;
-    background: transparent;
-    color: #fff; display: flex; align-items: center; justify-content: center;
-    font-family: "Sora", sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.02em;
-    flex: none;
-  }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .brand-text b { font-family: "Sora", sans-serif; font-size: 14.5px; font-weight: 700; }
-  .brand-text span { font-size: 11.5px; color: var(--text-muted); }
-  .progress-track {
-    height: 6px; border-radius: 4px; background: var(--surface-2);
-    overflow: hidden; border: 1px solid var(--border);
-  }
-  .progress-fill {
-    height: 100%; width: 0%; border-radius: 4px;
-    background: linear-gradient(90deg, var(--accent-2), var(--accent));
-    transition: width 0.35s ease;
-  }
-  .progress-label {
-    display: flex; justify-content: space-between; margin-top: 6px;
-    font-size: 11.5px; color: var(--text-muted);
-  }
-
-  /* --- generic section card --- */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 26px 24px;
-    margin-top: 20px;
-  }
-  .eyebrow {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-2-strong);
-    margin-bottom: 6px;
-  }
-  .card h2 { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
-  .card .lede { color: var(--text-muted); font-size: 14.5px; max-width: 62ch; }
-  .hairline { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
-
-  .intro-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-  .intro-list li { display: flex; gap: 10px; font-size: 14px; color: var(--text); }
-  .intro-list li .dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2);
-    margin-top: 7px; flex: none;
-  }
-  .deadline-chip {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--warning-bg); color: var(--warning);
-    border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
-    font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px;
-    margin-top: 16px;
-  }
-
-  /* --- form fields --- */
-  label.field-label {
-    display: block; font-size: 13px; font-weight: 600; color: var(--text);
-    margin-bottom: 6px;
-  }
-  .field { margin-top: 16px; }
-  input[type="text"], input[type="email"], input[type="tel"], textarea {
-    width: 100%; font: inherit; font-size: 15px; color: var(--text);
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 11px 13px; font-family: "Public Sans", sans-serif;
-  }
-  textarea { resize: vertical; min-height: 84px; }
-  input:focus-visible, textarea:focus-visible, button:focus-visible, [tabindex]:focus-visible {
-    outline: 2.5px solid var(--focus); outline-offset: 2px;
-  }
-  .char-count { text-align: right; font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
-
-  .vaga-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
-  @media (max-width: 560px) { .vaga-grid { grid-template-columns: 1fr; } }
-  .vaga-card {
-    border: 1.5px solid var(--border); background: var(--surface-2);
-    border-radius: 12px; padding: 14px 12px; cursor: pointer; text-align: left;
-    display: flex; flex-direction: column; gap: 8px; font: inherit; color: var(--text);
-  }
-  .vaga-card .initials {
-    width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center;
-    justify-content: center; font-family: "Sora", sans-serif; font-weight: 700; font-size: 12px;
-    background: var(--surface); border: 1px solid var(--border); color: var(--accent);
-  }
-  .vaga-card b { font-size: 13.5px; }
-  .vaga-card[aria-pressed="true"] {
-    border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 12%, var(--surface-2));
-    box-shadow: 0 0 0 1px var(--accent-2) inset;
-  }
-  .vaga-card[aria-pressed="true"] .initials { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
-
-  /* --- DISC blocks --- */
-  .disc-block { border: 1px solid var(--border); border-radius: 12px; padding: 14px 14px 12px; margin-top: 14px; background: var(--surface-2); }
-  .disc-block-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-  .disc-block-head .num { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--text-muted); }
-  .disc-status { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
-  .disc-status.incomplete { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
-  .disc-status.complete { background: var(--success-bg); color: var(--success); }
-  .disc-cols-head { display: grid; grid-template-columns: 1fr 74px 74px; gap: 8px; font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; padding: 0 2px 4px; }
-  .disc-cols-head span:nth-child(2), .disc-cols-head span:nth-child(3) { text-align: center; }
-  .disc-row { display: grid; grid-template-columns: 1fr 74px 74px; gap: 8px; align-items: center; padding: 6px 2px; }
-  .disc-row + .disc-row { border-top: 1px dashed var(--border); }
-  .disc-word { font-size: 14.5px; }
-  .pick-btn {
-    width: 100%; height: 32px; border-radius: 8px; border: 1.5px solid var(--border);
-    background: var(--surface); font: inherit; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer;
-  }
-  .pick-btn.mais[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .pick-btn.menos[aria-pressed="true"] { background: var(--text-muted); border-color: var(--text-muted); color: var(--surface); }
-
-  /* --- likert --- */
-  .likert { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; background: var(--surface-2); }
-  .likert p.stmt { font-size: 14.5px; margin: 0 0 10px; }
-  .likert-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .likert-opt {
-    height: 40px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--surface);
-    font: inherit; font-weight: 700; font-size: 14px; color: var(--text-muted); cursor: pointer;
-  }
-  .likert-opt[aria-pressed="true"] { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
-  .likert-caption { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-muted); margin-top: 6px; }
-
-  /* --- summary --- */
-  .disc-bars { display: grid; gap: 10px; margin-top: 14px; }
-  .disc-bar-row { display: grid; grid-template-columns: 22px 1fr 34px; align-items: center; gap: 10px; }
-  .disc-bar-row .letter { font-family: "Sora", sans-serif; font-weight: 700; font-size: 13px; }
-  .disc-bar-track { height: 10px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
-  .disc-bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
-  .disc-bar-row .val { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; text-align: right; color: var(--text-muted); }
-
-  .fit-gauge { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
-  .fit-score { font-family: "Sora", sans-serif; font-size: 40px; font-weight: 700; color: var(--accent-2-strong); }
-  .fit-score span { font-size: 16px; color: var(--text-muted); font-weight: 500; }
-
-  textarea#emailPreview {
-    width: 100%; min-height: 220px; font-family: "IBM Plex Mono", monospace; font-size: 12.3px;
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--text);
-  }
-
-  .btn {
-    appearance: none; border: none; border-radius: 11px; font: inherit; font-weight: 700; font-size: 15px;
-    padding: 13px 22px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn-primary { background: linear-gradient(155deg, var(--accent-2), var(--accent-2-strong)); color: #fff; width: 100%; justify-content: center; }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); width: 100%; justify-content: center; margin-top: 10px; }
-  .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-
-  .notice { border-radius: 10px; padding: 12px 14px; font-size: 13.5px; margin-top: 14px; }
-  .notice.warn { background: var(--warning-bg); color: var(--warning); }
-  .notice.ok { background: var(--success-bg); color: var(--success); }
-
-  .jump-list { display: grid; gap: 6px; margin-top: 8px; }
-  .jump-item {
-    display: flex; justify-content: space-between; align-items: center; padding: 9px 12px;
-    border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); font-size: 13.5px; cursor: pointer;
-  }
-  .jump-item .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-  .jump-item .tag.done { background: var(--success-bg); color: var(--success); }
-  .jump-item .tag.pending { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
-
-  footer.done-screen { text-align: center; padding: 40px 10px 10px; }
-  [hidden] { display: none !important; }
-</style>
-
-<div class="topbar">
-  <div class="topbar-inner">
-    <div class="brand-row">
-      <div class="brand-badge"><img src="data:image/png;base64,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" alt="TechLoc Soluções" style="width:100%;height:100%;object-fit:contain;" /></div>
-      <div class="brand-text">
-        <b>TechLoc Soluções</b>
-        <span>Processo seletivo &middot; Perfil comportamental</span>
-      </div>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-label"><span id="progressText">0% concluído</span><span id="progressStep">Etapa 1 de 4</span></div>
+  .protocol{font-size:.86rem; font-weight:600; background:var(--surface-2); border:1px dashed var(--border); border-radius:10px; padding:10px 14px; word-break:break-all;}
+  .spinner{width:14px; height:14px; border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%; display:inline-block; animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .check{display:flex; gap:10px; align-items:flex-start; font-size:.86rem; line-height:1.5;}
+  .check input{margin-top:3px; accent-color:var(--primary); flex-shrink:0;}
+  .alert{font-size:.84rem; color:var(--danger); background:var(--danger-soft); border-radius:10px; padding:11px 13px; display:none; line-height:1.5;}
+  .alert.show{display:block;}
+  button:disabled{opacity:.65; cursor:not-allowed;}
+</style></head>
+<body>
+<div class="wrap" id="app">
+  <div class="brandbar">
+    <img src="data:image/webp;base64,UklGRgIQAABXRUJQVlA4WAoAAAAwAAAAswAAPAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIKQkAAAEkAUmKrIgILQnbJkOSIqpzembWtm3bNk+2bdu2bRz3Ztu2bWtQvRm5rMrK3ieWh4iYAFq0bZuSpHNfJKMis2zbtm3btm3btm3btm2m9W6aUXHP/ngRicZ/REwAhW3bzkb6lN43m65t27Zt27Zt27Zt27Ztq7NlMu2wc0zyPvfu9016ZBAREwB/y6M/ZpzY4YJRiHFKDtlw9NqlnYvaZA5BFqHINfuFlOq7MnChTSJE5oTlaDP/0idSTok+bhtdK7mPK2il6XPhla10UsSzTTXiILJDpK417IBNpLQTvVzbuVg8ZIU18/YH5b18caYGMgIHSGXok0SMsE6TKVQX+SBuKGOawF9CXOKM8+i4yRG529nOyUqUkuMUkTnbt+FJK1KrVl5D3nGTJ3kkn7li02JOiSlZvXoGE5oFaxQW/Du1eSHBkPxRRERExMfiIiliR0zsHEPT6pYZBYUd4UA4SvM1Ni7mjYcjfi0svLMJ+dflPBwWXJ3HKSleKqWULCWcspfN7UxEWoaShc1C7FNYlLmUBzWrKKYWEkRaqX6DWpiJRK7ug/oWEwbXkwxALTSRKUupbDLjd4i6JU2bNqElTdrkjMnZSmWTGWNS6qL5knLGeJKCRVNJjLHE+Yqn5bEr4aariu7vy53uvl+w/9sc5LbeJyjwQ2nD7s9BTzI70JbNL5inwb081GpP0TyFls/XiCjPN3j1j8YND8/DvkG2/XIU863WrrU/W3dIaR7ZXLbHGZk80+p03MnMeN2PDqd1hswb/HA4revkWAXYguQUiHmaOZL5oqWLFVbm2AL7FP5awasctBwqMpZ0yjFDW2BxL2/WxjYioqJeuJfxrs/1NAsUW0GnE/xvHVG/xqE4k/iQIB/RlRRtwxEJep+6iA96BCKql7VD10CDeRyQ5Q/el/qEn/kvclSfB6xG7VN8YhTzG3va6AxO28aWMs3NM1I0mjBBZB8siLJ/gnVNgcJ5nAPh1cJNVNq/XF/wrPRHBBS8RaH97hB1W0y0cYag7X0Jy4cS9iU0EEGUOxgX6Tr8i/5iWWIvq2n7FBbVZP5sj8ZaLDsa16FJHdtp7RtsE1kGa0RiuYJ1nklkBN5lfkJo4V8xN47zu3AVtSOw5EaI6bsFdWsLnOtN2Ffm0qW5cYXZEAhZYpPUxyVFjLM3YVgLrX39Dxt2ThJE5LmLEbfFKYuD1kZNQnGmZBCO8wuBnwu5opq5W1CvjsDZqgroWhnOjIMMzOxbJAiyBBGJZBveXGtX0tXN1UTGNMcZaljWFGCMcX9AROKUtDgU8JSX4ojXvXr16pjaYHJ2NqVIma49exYVRE6ZsxXZz7hRIGlNwwxki8W/Ld27d6/FWNcfBF8dP24E1RWq3bGVp2EvMD0l2tc7XrL2MI2ohA9uZ/yJn6VS4B6Uov5Q76zt2lVLmjlzIQ+wK4GB76o5DVzlCsQVusZ+RfxZltgJNS1xhU2mcRbLdsOAllr72ru1rIM1omLeuON5E79LOmjlXwkPjvNbcBV1GuwU1LsN0enxwKCaApeTGuAZMqY2usnyBw+1u/iZ7xWHVTjMPClR01ZMnbEwjflQy5o0u3pP0b7NJpF1iEaU5ztk9s94l92Kj9nfEWr/by3RsA7hOFPwD66wB3AU/kye8juIRi8SmNSRsGkIMLIg4UISox3mFHYV9wbwDbjiOR2IBFSVRHkWLjz7QClRZ0wqyyzXuS4ZJ2YRzTsIIvdLDAB73K5CBYFc6f43nkDBwJlUtwAb8Cj9IpCboBWvRNACEVm3RiC0cNA82WipMSoZOGgesCcBVodNKVQWWZ4qZVO9THusf+fXsFo/NCtHRDS42/viRGJLJzF6KBF1P+NCRJQjQimFMlQ10Kb0sIL8lqZ1zQFdexSsnZQqQYBQmWd5pgudekjx5gpdiKOJLeuFLsS7pMy4hzL1qeUA0tStmwuAPPrO624mIlP9GRPyCirfunWx9K1b1y+1ZceOHTt2FnWbvWPHtiqCtA47d+zop5HdVB3n9nMjIkuPOX3TclatRYtsPNPY/tmbtqjAWJIB7pPJGGOWxtNG55IYk8pOnlQpHmM875hplSVmjPnJlD3oBBBBqxBEQggSdolIaIKMQhOUdEFRcs6i5JwxlniXb73MYqL1yJSxzn7avFjTRCxG4hpDPtYG90L7n+SmNA6YcSOjhu5Xrqb8lYsXrv5Lz128cMlwewoTIOstI2iN0DBdMStmpVgxs00xs2KjUsysbIo56MBBZlY2xXaVUsyKWbFdQUSkC0FEQiciEkREuk6k35ihEJGuE9HHtGbgKjIhKj9qmKGAU/HY8M42DQhcudwXvutU0DnwrnvA3zcz7jNsa38D8Q+m3LMCgD585Hrmud95dwAAhJ0CEH50wksgaNdsO2AbGwm4N6wIBl7NEyDbkvVu4JMpkOm1CYst0MMLo9G7789K4Dlv3vewqW7eA97Da8rAKFyZ7ndJ4fu8rgrHtvsvOGrw7vIjGFxjTVjVXwbvYoB2HQsY+Y3aXbe+AM2edxWhHZ68/whtSa9XcAx6/7h9iFk4QHp3Pxt4cWteJah5saplND9d1Zxx6tb2h9jwmhOgjtwY+5bXe/GzKQzAq/KYK8wtZo8c+8cRln2jNRdFpghosM35tlTYOmhCh3NZwAx6v0BoXQLMguTHPKORwpPATeWAA4sWbARC274Fj9y6ajX/GrFks4rovHP9Jn4/fdnErwDgXXf5HuZWDxfvshPUb/ETuj990WQfDk5e/IAuzNg+MEisnLHgI22ftX2s6ls0f84KYRpWkh7RET/oQhwjmlUEoKIiFcAxAKLBsUDCUR22GHAckBAWD6MKC4sEIpkTlIGCPREgnycSQGiIDp8Onwbx6K6OUAGfgAgJETANsPsHby6kAb3jQ6TUpdSl1KWUui6llLqUUpdSl1I/HyClLqUupdSlfV3XpdSlY0VRVFVR1P8rqqqoqqKqyt3XiqqoUSqqqqoP05gE/hnSC1kONVmy/k+mk8yCmOtsffeqIHA1bFpAE72tAowNm/JKi7xYEDkDou4DckcbMwJzMdXuSDdP+/iAv3Fb3CAn9tqiPuAwxpr3hr5nP6kvgMsi/9QHpCiwr1NC4DSK4h2bpLOA24iI8D9DAFZQOCDiBAAAUBgAnQEqtAA9AD7tbK9RqaWkIqV2DGEwHYlmHAGaB7gedegAJM8MlorD7rtqr1Hbd3zFfqr62/ov3k/ebX5KZSPAbvvBHS+s5Ezx9t4n+JstJffxB17LR2zK2qX97JEx93eJuBqW2K2hST38Zyz9C+ctIZHTU3KmgoouVyqaLvrz90lihFKiwsiv1OMlqeqcXd3WBYp/CyO15t8pYh7UOKiHSpN6WNOA+Razw8RaGvmdfa1bFTSikz+wuDF9j0UwHlLhVZyRCO/coYAA/vkRH60M9yFihq5cxg8dRLROnZ/8DgGEGpcMQvZy2xBb0unJazcQHQZMZ0OrpyYWEg5HFCyjvItRadsClgjDWLJ7QBIOU1Ds8dqaLjP6D3CNegoeJ6MY634m88RSW6hsOJ8IHGQUj9c/kL/pq2yvoBGA9I8q9OX1m80Wn6aeaD+/SHOCEsGCJMizHYEo0GXo+gcmSz9GOViIJ2jEyekiOVDg8YRh7PGxaCgbYezrgUM+q3G9FP/cfZWN7i1kdGHxAn8Qls0sciXqFLflXStYLs+V886f9E4K9m2d/hnCZqMF76aAmb0Bjuvr8+NdPwP7iyZYVQ3c0gAzXOMuZz1yjw615lcYkpr9RmUIiVkfKQ8m76sbe+F0qRMw5hq3ATdw9N0j29CRUnPXM6TbaYQ7nzGZwNewndQnCrJX+biyLqoqzuddE5KOmOudUeS3WuqeQnevG0ClWiCDHDoao980kmcGgzVM82ZkuproYirqajDEj8QzVNLVPdthv5eVqCtdBUmundhqy3RwVd9jyrGA72Itc2vhYLfHoHqYG3mJbKY1/IgXUnViAGudNO05bNzFmY9oGZAUD0yirg84Jf+hokIYhF1Q29/J7LNMwXgmq6HpwmckI+qksPu3HU8Djr6PfpRJ33L8Rh1McwJ/8jWaa30hX6EJl92gVM9g/58+jF0X/MFtuGiLEPwwcp4uCwGgPr3xTBrVzVMmv+mn/sT3Pt8JUiEn+1FtsF1O2UPD+iikxLNB9voxOZC1lWEBcDH6YGzICdZYYa1rWsyISA8WSX23OxSCVAbkfOan09DCv3Js9sEvj/DWHPZZHVrGtAgCKY2Ir2PI2lYU+Z3ZB1xU7vwzJMwakq4+W6jQca6oesleOsIt2e9lr0QAtEgZLtebBY4n7bicZmIZ832cU8KRA1ARB9PoaXHWZ04bpjlM1kvz8V9ZnV0sXWfExwiE81a2EwmvuuDjrYtHqeFCEHPXWq9rkVWLKK/PNSc/P5g/j/Wn//e1DJJiZTmcJdryDqXFxKOnWGBYju0qpEs8zK4FEvm5NRv5st1g7hMNqNrGhuXr3G/6Fe/VWfoV+ihp8zu1Um5XmNneRbC7GOqXUzFSGu0w+iiE36zO0WDSha5cYCBIzQXatgd4hNwEM7tmjS3msUDpJTGZjr3vSadmrNg9g2d/llI8QymRB8xOFhiYHPgW2xR/KdK0jIl8qecaehLR3ZKSapIYAEhAIwa/f+k0cTuomXehrSw9BvV1PCA69dHmRi28rsBp63UPaXCh2V6IJd4MgV/t9uBpbfzy//2VX5JBRc2o1SodYAFGxjG738XW98czwl2Td03NTHH4lahPj6W+LGqedXTBlG1qu+XvweQuzaj203IGYH7xG7jIABVgAAAAAAA=" alt="TechLoc Soluções — Inovação em Locação">
+    <span class="selo">Processo Seletivo</span>
   </div>
-</div>
 
-<div class="wrap">
+  <div class="progress-shell" id="progressShell" hidden>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label"><span id="progressStepLabel"></span><span id="progressPct"></span></div>
+  </div>
 
-  <section class="card" id="sec-intro">
-    <div class="eyebrow">Antes de começar</div>
-    <h2>Teste de perfil comportamental e fit cultural</h2>
-    <p class="lede">Esse teste ajuda a TechLoc a entender melhor seu estilo de trabalho e como você se encaixa na rotina da empresa. Não existe resposta certa ou errada — responda com sinceridade, pensando em como você realmente age no dia a dia.</p>
-    <ul class="intro-list">
-      <li><span class="dot"></span> Leva entre 10 e 15 minutos.</li>
-      <li><span class="dot"></span> Duas partes: perfil comportamental (DISC) e fit cultural.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="sec-ident">
-    <div class="eyebrow">Etapa 1 de 4</div>
-    <h2>Identificação</h2>
-    <p class="lede">Preencha com os mesmos dados usados no seu currículo.</p>
-
-    <div class="field">
-      <label class="field-label" for="nome">Nome completo</label>
-      <input type="text" id="nome" autocomplete="name" placeholder="Seu nome completo" />
-    </div>
-
-    <div class="field">
-      <label class="field-label">Vaga a que você concorreu</label>
-      <div class="vaga-grid" id="vagaGrid">
-        <button type="button" class="vaga-card" data-vaga="Assistente Comercial" aria-pressed="false">
-          <span class="initials">AC</span><b>Assistente Comercial</b>
-        </button>
-        <button type="button" class="vaga-card" data-vaga="Vendedor Interno" aria-pressed="false">
-          <span class="initials">VI</span><b>Vendedor(a) Interno(a)</b>
-        </button>
-        <button type="button" class="vaga-card" data-vaga="Assistente de Marketing" aria-pressed="false">
-          <span class="initials">AM</span><b>Assistente de Marketing</b>
+  <div class="card">
+    <section class="step" id="step-apresentacao">
+      <div class="icon-badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M4 6h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      </div>
+      <h2>Vem fazer parte do nosso time!</h2>
+      <p class="lede">Obrigado pelo seu interesse em uma vaga na TechLoc. Este formulário leva cerca de 10 minutos e tem quatro partes: seus dados de contato, um perfil comportamental, perguntas de fit cultural e perguntas sobre a vaga escolhida. Não há resposta certa ou errada: responda com sinceridade, pensando em situações reais de trabalho.</p>
+      <div class="vagas-meta">Fortaleza/CE · Segunda a sexta · CLT</div>
+      <p class="fine-print">Ao enviar, você autoriza a TechLoc a usar as informações e respostas deste formulário apenas para o processo seletivo, conforme a LGPD. Dúvidas: atendimento@techlocbr.com.br.</p>
+      <div class="nav-row">
+        <span></span>
+        <button class="btn btn-primary" id="b-start">Iniciar inscrição
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
       </div>
-    </div>
+    </section>
 
-    <div class="field">
-      <label class="field-label" for="whats">WhatsApp</label>
-      <input type="tel" id="whats" autocomplete="tel" placeholder="(85) 90000-0000" />
-    </div>
+    <section class="step" id="step-cadastro" hidden>
+      <div class="eyebrow">Etapa 1</div>
+      <h2>Seus dados</h2>
+      <div class="field">
+        <label for="f-nome">Nome completo</label>
+        <input type="text" id="f-nome" autocomplete="name" placeholder="Ex: Maria Souza Lima">
+        <div class="error-msg" id="err-nome">Informe seu nome completo (nome e sobrenome).</div>
+      </div>
+      <div class="field">
+        <label for="f-email">E-mail</label>
+        <input type="email" id="f-email" autocomplete="email" placeholder="seuemail@exemplo.com">
+        <div class="error-msg" id="err-email">Informe um e-mail válido.</div>
+      </div>
+      <div class="field">
+        <label for="f-telefone">Telefone / WhatsApp</label>
+        <input type="tel" id="f-telefone" autocomplete="tel" placeholder="(85) 90000-0000" maxlength="16">
+        <div class="error-msg" id="err-telefone">Informe um telefone válido com DDD.</div>
+      </div>
+      <div class="field">
+        <label for="f-vaga">Vaga pretendida</label>
+        <select id="f-vaga"><option value="">Selecione a vaga</option></select>
+        <div class="error-msg" id="err-vaga">Selecione a vaga pretendida.</div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="b-cad-voltar">Voltar</button>
+        <button class="btn btn-primary" id="b-cad-cont">Continuar</button>
+      </div>
+    </section>
 
-    <div class="field">
-      <label class="field-label" for="email">E-mail</label>
-      <input type="email" id="email" autocomplete="email" placeholder="voce@email.com" />
-    </div>
-  </section>
+    
+    <section class="step" id="step-q" hidden>
+      <div class="eyebrow" id="q-eyebrow">Etapa 2</div>
+      <h2 id="q-titulo">Perfil comportamental</h2>
+      <p class="lede" id="q-lede"></p>
+      <div id="q-box"></div>
+      <div class="error-msg" id="e-q">Escolha uma alternativa para continuar.</div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="b-voltar">Voltar</button>
+        <button class="btn btn-primary" id="b-cont">Continuar</button>
+      </div>
+    </section>
 
-  <section class="card" id="sec-disc">
-    <div class="eyebrow">Etapa 2 de 4</div>
-    <h2>Perfil comportamental</h2>
-    <p class="lede">Em cada bloco há 4 palavras. Marque a que <b>MAIS</b> te representa e a que <b>MENOS</b> te representa no trabalho. Não é possível marcar a mesma palavra nas duas colunas.</p>
-    <div id="discContainer"></div>
-  </section>
+    <section class="step" id="step-revisao" hidden>
+      <div class="eyebrow">Etapa 5</div>
+      <h2>Revise e envie</h2>
+      <p class="lede">Confira seus dados. Suas respostas já estão prontas para o envio.</p>
+      <div id="summary-list"></div>
+      <label class="check"><input type="checkbox" id="f-declaro"><span>Declaro que as informações são verdadeiras e autorizo a TechLoc a usar meus dados e respostas somente para o processo seletivo, conforme a LGPD.</span></label>
+      <div class="error-msg" id="err-declaro">Marque a declaração para enviar.</div>
+      <div class="alert" id="submit-error"><span id="submit-error-text">Não foi possível enviar agora. Verifique sua conexão e tente de novo. Suas respostas foram mantidas.</span></div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="b-rev-voltar">Voltar</button>
+        <button class="btn btn-primary" id="btn-submit"><span id="submit-label">Enviar formulário</span></button>
+      </div>
+    </section>
 
-  <section class="card" id="sec-fit">
-    <div class="eyebrow">Etapa 3 de 4</div>
-    <h2>Fit cultural</h2>
-    <p class="lede">Para cada frase, marque o quanto ela combina com você: 1 é "discordo totalmente" e 5 é "concordo totalmente".</p>
-    <div id="likertContainer"></div>
-
-    <hr class="hairline" />
-    <div class="field">
-      <label class="field-label" for="open1">Conte uma situação em que você precisou se adaptar rapidamente a uma mudança no trabalho.</label>
-      <textarea id="open1" maxlength="400" placeholder="Descreva em poucas frases..."></textarea>
-      <div class="char-count"><span id="open1Count">0</span>/400</div>
-    </div>
-    <div class="field">
-      <label class="field-label" for="open2">O que mais te motiva no dia a dia profissional?</label>
-      <textarea id="open2" maxlength="400" placeholder="Descreva em poucas frases..."></textarea>
-      <div class="char-count"><span id="open2Count">0</span>/400</div>
-    </div>
-  </section>
-
-  <section class="card" id="sec-review">
-    <div class="eyebrow">Etapa 4 de 4</div>
-    <h2>Revisão e envio</h2>
-    <p class="lede">Confira se tudo está completo. O que faltar aparece na lista abaixo — clique para ir direto até lá.</p>
-
-    <div class="jump-list" id="jumpList"></div>
-
-    <div id="reviewSummary" hidden class="notice ok" style="margin-top:16px;">
-      Tudo certo! Suas respostas estão completas e prontas para envio.
-    </div>
-
-    <button type="button" class="btn btn-primary" id="submitBtn" style="margin-top:20px;" disabled>Finalizar e enviar minhas respostas</button>
-
-    <div id="successMessage" hidden class="notice ok" style="margin-top:20px; font-size:16px; padding:20px; text-align:center;">
-      <strong>Você finalizou o teste! 🍀 Boa sorte!</strong>
-      <div style="margin-top:6px; font-weight:400;">Suas respostas foram registradas. Obrigado por participar do processo seletivo da TechLoc.</div>
-    </div>
-    <p id="fallbackNote" hidden class="char-count" style="margin-top:10px;">
-      Não recebeu a confirmação? <a id="fallbackLink" href="#" target="_blank" rel="noopener">toque aqui para garantir o envio</a>.
-    </p>
-  </section>
-
-  <iframe name="hiddenFormFrame" style="display:none;" title="envio"></iframe>
-
-
-
+    <section class="step" id="step-fim" hidden>
+      <div class="icon-badge success">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+      <h2>Candidatura registrada!</h2>
+      <p class="lede">Obrigado, <span id="conf-nome">candidato(a)</span>. Sua candidatura para <strong><span id="conf-vaga">-</span></strong> foi recebida com sucesso. Nossa equipe de recrutamento vai analisar seu perfil e entrará em contato caso você avance para as próximas etapas.</p>
+      <div class="protocol">Protocolo: <span id="conf-id">-</span></div>
+      <p class="fine-print">Guarde este número de protocolo para referência. Você pode fechar esta página agora.</p>
+    </section>
+  </div>
+  <footer class="foot">TechLoc Soluções · Dúvidas: atendimento@techlocbr.com.br</footer>
 </div>
-
 <script>
-(function () {
-  "use strict";
+(function(){
+"use strict";
+var FORM_VERSION = "2.0.0";
+var DISC_VERSION = "1.0";
+// Endereço do Google Apps Script que grava na planilha do RH (implantação como app da Web).
+// Troque o texto abaixo pelo endereço copiado do Apps Script (termina em /exec).
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbztACF-09wC4IsU2rTGAJOkzOXfsoQC4F47I1YDjJCw4vzzQrWr57ppAO2OkVxRtvq1/exec";
+var BANCOS = {"ME": {"nome": "Mecânico Externo", "version": "2.1-ME", "questions": [{"id": "fit_01", "value": "Trabalho em equipe", "text": "Durante um projeto em equipe, você discorda da forma como um colega está conduzindo uma tarefa. O que você faz?", "options": [{"label": "Prefiro não me manifestar para evitar desgaste, mesmo discordando", "score": 1}, {"label": "Assumo a tarefa sozinho(a) para garantir que seja feita do meu jeito", "score": 2}, {"label": "Levanto a questão no grupo para decidirmos juntos o melhor caminho", "score": 3}, {"label": "Converso diretamente com a pessoa, explico meu ponto de vista e busco um meio-termo", "score": 4}]}, {"id": "fit_03", "value": "Proatividade", "text": "Você percebe um problema que está afetando o trabalho, mas não há ninguém definido como responsável por ele. O que você faz?", "options": [{"label": "Prefiro não interferir, já que não é uma responsabilidade minha", "score": 1}, {"label": "Aviso alguém e me disponibilizo a ajudar se for preciso", "score": 3}, {"label": "Reporto o problema e já sugiro uma forma de resolver", "score": 4}, {"label": "Só me envolvo se for formalmente solicitado(a)", "score": 2}]}, {"id": "fit_04", "value": "Responsabilidade e comprometimento", "text": "Você percebe que não vai conseguir cumprir um prazo combinado. Qual sua atitude?", "options": [{"label": "Aviso com antecedência, explico o motivo e proponho um novo prazo", "score": 4}, {"label": "Espero que perguntem sobre o andamento para então informar", "score": 1}, {"label": "Entrego no prazo, mesmo que a qualidade fique comprometida", "score": 3}, {"label": "Só comunico o atraso quando o prazo já venceu", "score": 2}]}, {"id": "fit_05", "value": "Vontade de aprender", "text": "Você precisa aprender uma ferramenta ou processo novo para o trabalho. Como costuma agir?", "options": [{"label": "Busco aprender por conta própria antes mesmo de ser cobrado(a)", "score": 4}, {"label": "Levo mais tempo para me adaptar, mas chego lá", "score": 2}, {"label": "Aprendo com tranquilidade, seguindo o treinamento oferecido", "score": 3}, {"label": "Prefiro continuar usando o que já conheço, quando possível", "score": 1}]}, {"id": "fit_06", "value": "Determinação", "text": "Diante de um obstáculo real na execução de uma tarefa importante, o que mais representa você?", "options": [{"label": "Peço ajuda rapidamente para não travar meu progresso", "score": 3}, {"label": "Insisto e busco alternativas até encontrar uma solução", "score": 4}, {"label": "Tento resolver, mas se for muito difícil, deixo para depois", "score": 2}, {"label": "Tendo a desanimar quando encontro dificuldades maiores", "score": 1}]}, {"id": "fit_07", "value": "Maturidade para lidar com feedback", "text": "Um gestor aponta, diante de outras pessoas, um erro seu em uma entrega. Como você reage no momento?", "options": [{"label": "Fico incomodado(a), mas mantenho a postura e converso depois em particular", "score": 3}, {"label": "Escuto, reconheço o erro e já proponho como corrigir", "score": 4}, {"label": "Me justifico ali mesmo para deixar claro o que aconteceu", "score": 2}, {"label": "Fico remoendo o episódio, e isso atrapalha o resto do meu dia", "score": 1}]}, {"id": "fit_08", "value": "Inteligência emocional", "text": "Um cliente fala com você de forma ríspida por causa de um problema que não foi você quem causou. O que você faz?", "options": [{"label": "Respondo no mesmo tom, para me posicionar", "score": 1}, {"label": "Encerro o contato o mais rápido possível e repasso para outra pessoa", "score": 2}, {"label": "Mantenho a calma, escuto até o fim e foco em resolver o problema", "score": 4}, {"label": "Explico que não fui eu, mas ajudo a encaminhar a solução", "score": 3}]}, {"id": "fit_09", "value": "Resiliência", "text": "Você se dedicou a uma entrega importante e o resultado ficou bem abaixo do esperado. O que acontece depois?", "options": [{"label": "Analiso o que deu errado, ajusto a abordagem e tento de novo", "score": 4}, {"label": "Evito assumir algo parecido outra vez", "score": 1}, {"label": "Peço ajuda para entender o que faltou antes da próxima tentativa", "score": 3}, {"label": "Fico desanimado(a) por alguns dias, mas retomo", "score": 2}]}, {"id": "fit_10", "value": "Maturidade para lidar com pressão", "text": "Em uma semana de pressão alta, com metas apertadas e imprevistos, como você costuma se manter?", "options": [{"label": "Mantenho o foco no essencial e deixo o resto para depois", "score": 3}, {"label": "Organizo as prioridades, mantenho o ritmo e peço apoio quando preciso", "score": 4}, {"label": "Trabalho mais horas até normalizar, mesmo desgastado(a)", "score": 2}, {"label": "Perco rendimento e tenho dificuldade de retomar", "score": 1}]}, {"id": "fit_11", "value": "Estabilidade comportamental", "text": "Pense em como as pessoas que trabalham com você descreveriam seu comportamento no dia a dia:", "options": [{"label": "Costumo manter a postura, mesmo quando algo me incomoda", "score": 3}, {"label": "Meu humor varia bastante conforme o andamento do dia", "score": 1}, {"label": "Em dias mais pesados, as pessoas percebem pelo meu jeito", "score": 2}, {"label": "Sou a mesma pessoa nos dias bons e nos dias difíceis", "score": 4}]}, {"id": "fit_12", "value": "Convivência interpessoal", "text": "Você precisa trabalhar de perto com um colega de temperamento difícil, com quem já teve atritos. Como conduz?", "options": [{"label": "Evito o contato sempre que possível e trato só o essencial", "score": 2}, {"label": "Procuro entender o jeito dele e ajusto minha forma de me comunicar", "score": 4}, {"label": "Peço para não trabalhar com essa pessoa", "score": 1}, {"label": "Mantenho uma relação estritamente profissional e cumpro o combinado", "score": 3}]}, {"id": "fit_13", "value": "Ausência de ruído interno", "text": "Um colega começa a criticar outra pessoa da equipe durante uma conversa informal. O que você faz?", "options": [{"label": "Não entro no assunto e sugiro que ele fale diretamente com a pessoa", "score": 4}, {"label": "Comento depois com outras pessoas, para entender melhor o que houve", "score": 1}, {"label": "Escuto e também dou minha opinião sobre a situação", "score": 2}, {"label": "Escuto, mas não dou continuidade nem repasso para ninguém", "score": 3}]}, {"id": "fit_14", "value": "Ambiente leve e saudável", "text": "Depois de um desentendimento entre duas pessoas, o clima do time fica pesado. Qual é a sua atitude?", "options": [{"label": "Fico incomodado(a) e acabo comentando com outros o que achei", "score": 1}, {"label": "Sigo meu trabalho normalmente e deixo a poeira baixar", "score": 3}, {"label": "Converso com os envolvidos sobre o que cada um fez de errado", "score": 2}, {"label": "Ajudo a retomar o clima e mantenho o foco no trabalho, sem alimentar o assunto", "score": 4}]}, {"id": "fit_15", "value": "Perfil colaborativo", "text": "Você terminou suas tarefas do dia e percebe que um colega está sobrecarregado. O que faz?", "options": [{"label": "Pergunto ao gestor se devo apoiar", "score": 3}, {"label": "Sigo com demandas minhas, adiantando o dia seguinte", "score": 2}, {"label": "Ofereço ajuda no que estiver ao meu alcance", "score": 4}, {"label": "Considero que cada um responde pela sua parte", "score": 1}]}], "conhecimento": {"version": "1.1-ME", "questions": [{"id": "cg_01", "value": "Foco no cliente", "text": "Você está no cliente para consertar um equipamento e o operador pede também uma verificação em outro, que não estava na ordem de serviço. Como você reage?", "options": [{"label": "Escuto o pedido, avalio se dá para atender com segurança, registro na ordem de serviço e aviso a empresa", "score": 4}, {"label": "Digo que só faço o que está na ordem de serviço", "score": 1}, {"label": "Faço o serviço extra sem registrar, para agradar o cliente", "score": 2}, {"label": "Aviso a empresa e só faço a verificação depois de uma autorização", "score": 3}]}, {"id": "cg_02", "value": "Diagnóstico de motores", "text": "Um equipamento a gasolina não dá partida. Qual é a sequência mais adequada de diagnóstico?", "options": [{"label": "Desmontar o motor por completo logo de início", "score": 2}, {"label": "Verificar combustível, filtro de ar, vela e centelha, e compressão, do mais simples ao mais complexo, antes de trocar peças", "score": 4}, {"label": "Trocar a vela e a partida retrátil de uma vez", "score": 3}, {"label": "Tentar dar partida várias vezes seguidas até pegar", "score": 1}]}, {"id": "cg_03", "value": "Diagnóstico elétrico", "text": "Para que serve o multímetro no diagnóstico em campo?", "options": [{"label": "Medir apenas a tensão da bateria", "score": 3}, {"label": "Substituir componentes elétricos defeituosos", "score": 1}, {"label": "Medir tensão, resistência e continuidade para localizar falhas elétricas (bateria fraca, fio rompido, componente com defeito)", "score": 4}, {"label": "Medir a pressão do sistema hidráulico", "score": 2}]}, {"id": "cg_04", "value": "Segurança em sistemas hidráulicos", "text": "Em um sistema hidráulico com perda de força, qual é a atitude correta antes de abrir mangueiras ou conexões?", "options": [{"label": "Desligar o equipamento, despressurizar o sistema, seguir os procedimentos de segurança e usar EPI", "score": 4}, {"label": "Apertar a conexão com o sistema funcionando", "score": 1}, {"label": "Abrir com cuidado, com o equipamento ligado, para ver o vazamento", "score": 2}, {"label": "Desligar o equipamento e abrir devagar", "score": 3}]}, {"id": "cg_05", "value": "Teste após o reparo", "text": "Depois de trocar um componente, qual passo não pode faltar?", "options": [{"label": "Ligar o equipamento por alguns segundos e liberar", "score": 3}, {"label": "Testar o equipamento em funcionamento, conferir se não há vazamentos ou ruídos e só então liberar, registrando na ordem de serviço", "score": 4}, {"label": "Deixar o teste para o próprio operador fazer", "score": 1}, {"label": "Liberar com orientação ao operador, sem testar", "score": 2}]}, {"id": "cg_06", "value": "Manutenção preventiva", "text": "Qual manutenção preventiva básica deve ser feita regularmente em motores a combustão?", "options": [{"label": "Apenas completar o combustível", "score": 3}, {"label": "Esperar a falha aparecer para então fazer a manutenção", "score": 1}, {"label": "Lavar o equipamento", "score": 2}, {"label": "Troca de óleo e filtros (óleo, ar e combustível), lubrificação e conferência de ajustes e itens de desgaste, conforme o manual", "score": 4}]}]}}, "MO": {"nome": "Motorista", "version": "2.1-MO", "questions": [{"id": "fit_01", "value": "Trabalho em equipe", "text": "Durante um projeto em equipe, você discorda da forma como um colega está conduzindo uma tarefa. O que você faz?", "options": [{"label": "Prefiro não me manifestar para evitar desgaste, mesmo discordando", "score": 1}, {"label": "Assumo a tarefa sozinho(a) para garantir que seja feita do meu jeito", "score": 2}, {"label": "Levanto a questão no grupo para decidirmos juntos o melhor caminho", "score": 3}, {"label": "Converso diretamente com a pessoa, explico meu ponto de vista e busco um meio-termo", "score": 4}]}, {"id": "fit_03", "value": "Proatividade", "text": "Você percebe um problema que está afetando o trabalho, mas não há ninguém definido como responsável por ele. O que você faz?", "options": [{"label": "Prefiro não interferir, já que não é uma responsabilidade minha", "score": 1}, {"label": "Aviso alguém e me disponibilizo a ajudar se for preciso", "score": 3}, {"label": "Reporto o problema e já sugiro uma forma de resolver", "score": 4}, {"label": "Só me envolvo se for formalmente solicitado(a)", "score": 2}]}, {"id": "fit_04", "value": "Responsabilidade e comprometimento", "text": "Você percebe que não vai conseguir cumprir um prazo combinado. Qual sua atitude?", "options": [{"label": "Aviso com antecedência, explico o motivo e proponho um novo prazo", "score": 4}, {"label": "Espero que perguntem sobre o andamento para então informar", "score": 1}, {"label": "Entrego no prazo, mesmo que a qualidade fique comprometida", "score": 3}, {"label": "Só comunico o atraso quando o prazo já venceu", "score": 2}]}, {"id": "fit_05", "value": "Vontade de aprender", "text": "Você precisa aprender uma ferramenta ou processo novo para o trabalho. Como costuma agir?", "options": [{"label": "Busco aprender por conta própria antes mesmo de ser cobrado(a)", "score": 4}, {"label": "Levo mais tempo para me adaptar, mas chego lá", "score": 2}, {"label": "Aprendo com tranquilidade, seguindo o treinamento oferecido", "score": 3}, {"label": "Prefiro continuar usando o que já conheço, quando possível", "score": 1}]}, {"id": "fit_06", "value": "Determinação", "text": "Diante de um obstáculo real na execução de uma tarefa importante, o que mais representa você?", "options": [{"label": "Peço ajuda rapidamente para não travar meu progresso", "score": 3}, {"label": "Insisto e busco alternativas até encontrar uma solução", "score": 4}, {"label": "Tento resolver, mas se for muito difícil, deixo para depois", "score": 2}, {"label": "Tendo a desanimar quando encontro dificuldades maiores", "score": 1}]}, {"id": "fit_07", "value": "Maturidade para lidar com feedback", "text": "Um gestor aponta, diante de outras pessoas, um erro seu em uma entrega. Como você reage no momento?", "options": [{"label": "Fico incomodado(a), mas mantenho a postura e converso depois em particular", "score": 3}, {"label": "Escuto, reconheço o erro e já proponho como corrigir", "score": 4}, {"label": "Me justifico ali mesmo para deixar claro o que aconteceu", "score": 2}, {"label": "Fico remoendo o episódio, e isso atrapalha o resto do meu dia", "score": 1}]}, {"id": "fit_08", "value": "Inteligência emocional", "text": "Um cliente fala com você de forma ríspida por causa de um problema que não foi você quem causou. O que você faz?", "options": [{"label": "Respondo no mesmo tom, para me posicionar", "score": 1}, {"label": "Encerro o contato o mais rápido possível e repasso para outra pessoa", "score": 2}, {"label": "Mantenho a calma, escuto até o fim e foco em resolver o problema", "score": 4}, {"label": "Explico que não fui eu, mas ajudo a encaminhar a solução", "score": 3}]}, {"id": "fit_09", "value": "Resiliência", "text": "Você se dedicou a uma entrega importante e o resultado ficou bem abaixo do esperado. O que acontece depois?", "options": [{"label": "Analiso o que deu errado, ajusto a abordagem e tento de novo", "score": 4}, {"label": "Evito assumir algo parecido outra vez", "score": 1}, {"label": "Peço ajuda para entender o que faltou antes da próxima tentativa", "score": 3}, {"label": "Fico desanimado(a) por alguns dias, mas retomo", "score": 2}]}, {"id": "fit_10", "value": "Maturidade para lidar com pressão", "text": "Em uma semana de pressão alta, com metas apertadas e imprevistos, como você costuma se manter?", "options": [{"label": "Mantenho o foco no essencial e deixo o resto para depois", "score": 3}, {"label": "Organizo as prioridades, mantenho o ritmo e peço apoio quando preciso", "score": 4}, {"label": "Trabalho mais horas até normalizar, mesmo desgastado(a)", "score": 2}, {"label": "Perco rendimento e tenho dificuldade de retomar", "score": 1}]}, {"id": "fit_11", "value": "Estabilidade comportamental", "text": "Pense em como as pessoas que trabalham com você descreveriam seu comportamento no dia a dia:", "options": [{"label": "Costumo manter a postura, mesmo quando algo me incomoda", "score": 3}, {"label": "Meu humor varia bastante conforme o andamento do dia", "score": 1}, {"label": "Em dias mais pesados, as pessoas percebem pelo meu jeito", "score": 2}, {"label": "Sou a mesma pessoa nos dias bons e nos dias difíceis", "score": 4}]}, {"id": "fit_12", "value": "Convivência interpessoal", "text": "Você precisa trabalhar de perto com um colega de temperamento difícil, com quem já teve atritos. Como conduz?", "options": [{"label": "Evito o contato sempre que possível e trato só o essencial", "score": 2}, {"label": "Procuro entender o jeito dele e ajusto minha forma de me comunicar", "score": 4}, {"label": "Peço para não trabalhar com essa pessoa", "score": 1}, {"label": "Mantenho uma relação estritamente profissional e cumpro o combinado", "score": 3}]}, {"id": "fit_13", "value": "Ausência de ruído interno", "text": "Um colega começa a criticar outra pessoa da equipe durante uma conversa informal. O que você faz?", "options": [{"label": "Não entro no assunto e sugiro que ele fale diretamente com a pessoa", "score": 4}, {"label": "Comento depois com outras pessoas, para entender melhor o que houve", "score": 1}, {"label": "Escuto e também dou minha opinião sobre a situação", "score": 2}, {"label": "Escuto, mas não dou continuidade nem repasso para ninguém", "score": 3}]}, {"id": "fit_14", "value": "Ambiente leve e saudável", "text": "Depois de um desentendimento entre duas pessoas, o clima do time fica pesado. Qual é a sua atitude?", "options": [{"label": "Fico incomodado(a) e acabo comentando com outros o que achei", "score": 1}, {"label": "Sigo meu trabalho normalmente e deixo a poeira baixar", "score": 3}, {"label": "Converso com os envolvidos sobre o que cada um fez de errado", "score": 2}, {"label": "Ajudo a retomar o clima e mantenho o foco no trabalho, sem alimentar o assunto", "score": 4}]}, {"id": "fit_15", "value": "Perfil colaborativo", "text": "Você terminou suas tarefas do dia e percebe que um colega está sobrecarregado. O que faz?", "options": [{"label": "Pergunto ao gestor se devo apoiar", "score": 3}, {"label": "Sigo com demandas minhas, adiantando o dia seguinte", "score": 2}, {"label": "Ofereço ajuda no que estiver ao meu alcance", "score": 4}, {"label": "Considero que cada um responde pela sua parte", "score": 1}]}], "conhecimento": {"version": "1.1-MO", "questions": [{"id": "cg_01", "value": "Foco no cliente", "text": "Ao chegar para entregar um equipamento, o cliente pede que você o deixe em um local de difícil acesso, fora do combinado. Como você reage?", "options": [{"label": "Digo que não é minha função e deixo o equipamento onde for mais fácil para mim", "score": 1}, {"label": "Deixo no local combinado e informo ao cliente que outra opção depende da empresa", "score": 3}, {"label": "Faço como o cliente pediu, sem consultar ninguém, para não gerar conflito", "score": 2}, {"label": "Avalio se o local é seguro para o veículo e para o equipamento, converso com o cliente e, se preciso, aciono a empresa para combinar a melhor solução", "score": 4}]}, {"id": "cg_02", "value": "Check-list do veículo", "text": "Quais itens fazem parte do check-list diário do veículo?", "options": [{"label": "Níveis, pneus, luzes, freios, documentos e condições gerais, comunicando qualquer falha antes de sair", "score": 4}, {"label": "Apenas combustível e pneus", "score": 3}, {"label": "Só a limpeza do veículo", "score": 2}, {"label": "É dispensado quando o veículo foi usado no dia anterior", "score": 1}]}, {"id": "cg_03", "value": "Jornada e descanso", "text": "Em viagens longas, qual é a postura correta sobre descanso do motorista profissional?", "options": [{"label": "Respeitar as pausas e o descanso previstos na legislação e na jornada combinada, parando antes de a fadiga aparecer", "score": 4}, {"label": "O descanso é opcional quando há pressa na entrega", "score": 1}, {"label": "Parar só quando sentir sono", "score": 3}, {"label": "Dirigir sem pausas para chegar mais cedo e descansar depois", "score": 2}]}, {"id": "cg_04", "value": "Registro de entregas", "text": "Ao entregar um equipamento, quais registros são necessários?", "options": [{"label": "Avisar o cliente por telefone que o equipamento foi deixado", "score": 2}, {"label": "Conferir o equipamento com a documentação, fotografar na entrega, coletar a assinatura e registrar no aplicativo e no documento físico", "score": 4}, {"label": "Deixar o equipamento e registrar depois, de memória", "score": 1}, {"label": "Apenas coletar a assinatura", "score": 3}]}, {"id": "cg_05", "value": "Rotas e legislação", "text": "O GPS indica um caminho com restrição para caminhões. O que é correto fazer?", "options": [{"label": "Deixar a carga em outro local mais fácil de acessar", "score": 1}, {"label": "Seguir o GPS e ver o que acontece", "score": 3}, {"label": "Escolher uma rota permitida para o tipo e o peso do veículo, mesmo que seja mais longa, e avisar o cliente se houver atraso", "score": 4}, {"label": "Entrar na via restrita se não houver fiscalização à vista", "score": 2}]}, {"id": "cg_06", "value": "Segurança do veículo", "text": "Você nota que o freio está com resposta diferente durante a rota. Qual é a atitude correta?", "options": [{"label": "Ignorar, já que o veículo ainda anda", "score": 1}, {"label": "Parar em local seguro, não prosseguir se houver risco, comunicar a empresa e registrar a ocorrência", "score": 4}, {"label": "Terminar a rota e relatar depois", "score": 3}, {"label": "Tentar ajustar sozinho na estrada", "score": 2}]}]}}, "AC": {"nome": "Assistente Comercial", "version": "2.1-AC", "questions": [{"id": "fit_01", "value": "Trabalho em equipe", "text": "Durante um projeto em equipe, você discorda da forma como um colega está conduzindo uma tarefa. O que você faz?", "options": [{"label": "Prefiro não me manifestar para evitar desgaste, mesmo discordando", "score": 1}, {"label": "Assumo a tarefa sozinho(a) para garantir que seja feita do meu jeito", "score": 2}, {"label": "Levanto a questão no grupo para decidirmos juntos o melhor caminho", "score": 3}, {"label": "Converso diretamente com a pessoa, explico meu ponto de vista e busco um meio-termo", "score": 4}]}, {"id": "fit_03", "value": "Proatividade", "text": "Você percebe um problema que está afetando o trabalho, mas não há ninguém definido como responsável por ele. O que você faz?", "options": [{"label": "Prefiro não interferir, já que não é uma responsabilidade minha", "score": 1}, {"label": "Aviso alguém e me disponibilizo a ajudar se for preciso", "score": 3}, {"label": "Reporto o problema e já sugiro uma forma de resolver", "score": 4}, {"label": "Só me envolvo se for formalmente solicitado(a)", "score": 2}]}, {"id": "fit_04", "value": "Responsabilidade e comprometimento", "text": "Você percebe que não vai conseguir cumprir um prazo combinado. Qual sua atitude?", "options": [{"label": "Aviso com antecedência, explico o motivo e proponho um novo prazo", "score": 4}, {"label": "Espero que perguntem sobre o andamento para então informar", "score": 1}, {"label": "Entrego no prazo, mesmo que a qualidade fique comprometida", "score": 3}, {"label": "Só comunico o atraso quando o prazo já venceu", "score": 2}]}, {"id": "fit_05", "value": "Vontade de aprender", "text": "Você precisa aprender uma ferramenta ou processo novo para o trabalho. Como costuma agir?", "options": [{"label": "Busco aprender por conta própria antes mesmo de ser cobrado(a)", "score": 4}, {"label": "Levo mais tempo para me adaptar, mas chego lá", "score": 2}, {"label": "Aprendo com tranquilidade, seguindo o treinamento oferecido", "score": 3}, {"label": "Prefiro continuar usando o que já conheço, quando possível", "score": 1}]}, {"id": "fit_06", "value": "Determinação", "text": "Diante de um obstáculo real na execução de uma tarefa importante, o que mais representa você?", "options": [{"label": "Peço ajuda rapidamente para não travar meu progresso", "score": 3}, {"label": "Insisto e busco alternativas até encontrar uma solução", "score": 4}, {"label": "Tento resolver, mas se for muito difícil, deixo para depois", "score": 2}, {"label": "Tendo a desanimar quando encontro dificuldades maiores", "score": 1}]}, {"id": "fit_07", "value": "Maturidade para lidar com feedback", "text": "Um gestor aponta, diante de outras pessoas, um erro seu em uma entrega. Como você reage no momento?", "options": [{"label": "Fico incomodado(a), mas mantenho a postura e converso depois em particular", "score": 3}, {"label": "Escuto, reconheço o erro e já proponho como corrigir", "score": 4}, {"label": "Me justifico ali mesmo para deixar claro o que aconteceu", "score": 2}, {"label": "Fico remoendo o episódio, e isso atrapalha o resto do meu dia", "score": 1}]}, {"id": "fit_08", "value": "Inteligência emocional", "text": "Um cliente fala com você de forma ríspida por causa de um problema que não foi você quem causou. O que você faz?", "options": [{"label": "Respondo no mesmo tom, para me posicionar", "score": 1}, {"label": "Encerro o contato o mais rápido possível e repasso para outra pessoa", "score": 2}, {"label": "Mantenho a calma, escuto até o fim e foco em resolver o problema", "score": 4}, {"label": "Explico que não fui eu, mas ajudo a encaminhar a solução", "score": 3}]}, {"id": "fit_09", "value": "Resiliência", "text": "Você se dedicou a uma entrega importante e o resultado ficou bem abaixo do esperado. O que acontece depois?", "options": [{"label": "Analiso o que deu errado, ajusto a abordagem e tento de novo", "score": 4}, {"label": "Evito assumir algo parecido outra vez", "score": 1}, {"label": "Peço ajuda para entender o que faltou antes da próxima tentativa", "score": 3}, {"label": "Fico desanimado(a) por alguns dias, mas retomo", "score": 2}]}, {"id": "fit_10", "value": "Maturidade para lidar com pressão", "text": "Em uma semana de pressão alta, com metas apertadas e imprevistos, como você costuma se manter?", "options": [{"label": "Mantenho o foco no essencial e deixo o resto para depois", "score": 3}, {"label": "Organizo as prioridades, mantenho o ritmo e peço apoio quando preciso", "score": 4}, {"label": "Trabalho mais horas até normalizar, mesmo desgastado(a)", "score": 2}, {"label": "Perco rendimento e tenho dificuldade de retomar", "score": 1}]}, {"id": "fit_11", "value": "Estabilidade comportamental", "text": "Pense em como as pessoas que trabalham com você descreveriam seu comportamento no dia a dia:", "options": [{"label": "Costumo manter a postura, mesmo quando algo me incomoda", "score": 3}, {"label": "Meu humor varia bastante conforme o andamento do dia", "score": 1}, {"label": "Em dias mais pesados, as pessoas percebem pelo meu jeito", "score": 2}, {"label": "Sou a mesma pessoa nos dias bons e nos dias difíceis", "score": 4}]}, {"id": "fit_12", "value": "Convivência interpessoal", "text": "Você precisa trabalhar de perto com um colega de temperamento difícil, com quem já teve atritos. Como conduz?", "options": [{"label": "Evito o contato sempre que possível e trato só o essencial", "score": 2}, {"label": "Procuro entender o jeito dele e ajusto minha forma de me comunicar", "score": 4}, {"label": "Peço para não trabalhar com essa pessoa", "score": 1}, {"label": "Mantenho uma relação estritamente profissional e cumpro o combinado", "score": 3}]}, {"id": "fit_13", "value": "Ausência de ruído interno", "text": "Um colega começa a criticar outra pessoa da equipe durante uma conversa informal. O que você faz?", "options": [{"label": "Não entro no assunto e sugiro que ele fale diretamente com a pessoa", "score": 4}, {"label": "Comento depois com outras pessoas, para entender melhor o que houve", "score": 1}, {"label": "Escuto e também dou minha opinião sobre a situação", "score": 2}, {"label": "Escuto, mas não dou continuidade nem repasso para ninguém", "score": 3}]}, {"id": "fit_14", "value": "Ambiente leve e saudável", "text": "Depois de um desentendimento entre duas pessoas, o clima do time fica pesado. Qual é a sua atitude?", "options": [{"label": "Fico incomodado(a) e acabo comentando com outros o que achei", "score": 1}, {"label": "Sigo meu trabalho normalmente e deixo a poeira baixar", "score": 3}, {"label": "Converso com os envolvidos sobre o que cada um fez de errado", "score": 2}, {"label": "Ajudo a retomar o clima e mantenho o foco no trabalho, sem alimentar o assunto", "score": 4}]}, {"id": "fit_15", "value": "Perfil colaborativo", "text": "Você terminou suas tarefas do dia e percebe que um colega está sobrecarregado. O que faz?", "options": [{"label": "Pergunto ao gestor se devo apoiar", "score": 3}, {"label": "Sigo com demandas minhas, adiantando o dia seguinte", "score": 2}, {"label": "Ofereço ajuda no que estiver ao meu alcance", "score": 4}, {"label": "Considero que cada um responde pela sua parte", "score": 1}]}], "conhecimento": {"version": "1.1-AC", "questions": [{"id": "cg_01", "value": "Foco no cliente", "text": "Um cliente liga com um pedido que não estava previsto no contrato e você não sabe se é possível atender. Como você reage?", "options": [{"label": "Encaminho o pedido ao responsável e acompanho o andamento", "score": 3}, {"label": "Digo que não é possível, pois não estava no contrato", "score": 1}, {"label": "Prometo atender para não deixar o cliente esperando e vejo depois se é possível", "score": 2}, {"label": "Anoto a necessidade, verifico com quem decide e retorno ao cliente com uma resposta clara e um prazo", "score": 4}]}, {"id": "cg_02", "value": "Propostas e orçamentos", "text": "Em um orçamento ou proposta, quais informações não podem faltar?", "options": [{"label": "Dados do cliente, itens ou equipamentos, quantidades, período, valores, condições de pagamento, prazo de validade e responsável", "score": 4}, {"label": "Apenas o valor e o nome do vendedor", "score": 2}, {"label": "Nome do cliente e valor total", "score": 3}, {"label": "Só o equipamento desejado, pois o resto é combinado depois", "score": 1}]}, {"id": "cg_03", "value": "Follow-up", "text": "Depois de enviar uma proposta, qual é a melhor prática de acompanhamento (follow-up)?", "options": [{"label": "Registrar no CRM a data do envio e fazer contato no prazo combinado, para tirar dúvidas e saber o andamento", "score": 4}, {"label": "Considerar a proposta perdida se ele não responder no mesmo dia", "score": 1}, {"label": "Ligar todos os dias até ele responder", "score": 2}, {"label": "Esperar o cliente responder por conta própria", "score": 3}]}, {"id": "cg_04", "value": "Contratos", "text": "Qual é a função de um contrato de locação bem preenchido?", "options": [{"label": "Servir apenas de comprovante de pagamento", "score": 3}, {"label": "Formalizar equipamento, prazo, valores, responsabilidades e condições, protegendo o cliente e a empresa", "score": 4}, {"label": "Ser arquivado depois de assinado, sem outra função", "score": 2}, {"label": "Não é necessário quando o cliente já conhece a empresa", "score": 1}]}, {"id": "cg_05", "value": "Relatórios e controles", "text": "Um gestor pede o relatório de pedidos do mês. Qual é o cuidado mais importante?", "options": [{"label": "Pedir ao próprio gestor que confira os números", "score": 1}, {"label": "Copiar o relatório do mês passado e trocar as datas", "score": 2}, {"label": "Conferir os dados na fonte (sistema ou CRM), checar totais e período antes de enviar", "score": 4}, {"label": "Enviar rápido e corrigir se alguém reclamar", "score": 3}]}, {"id": "cg_06", "value": "Pós-venda", "text": "O que é pós-venda?", "options": [{"label": "Encerrar o atendimento depois do pagamento", "score": 1}, {"label": "Acompanhar o cliente depois da entrega ou do contrato, para garantir a satisfação, resolver problemas e abrir novas oportunidades", "score": 4}, {"label": "Enviar uma nova proposta ao mesmo cliente", "score": 2}, {"label": "Cobrar o cliente que está com pagamento atrasado", "score": 3}]}]}}, "AM": {"nome": "Assistente de Marketing", "version": "2.1-AM", "questions": [{"id": "fit_01", "value": "Trabalho em equipe", "text": "Durante um projeto em equipe, você discorda da forma como um colega está conduzindo uma tarefa. O que você faz?", "options": [{"label": "Prefiro não me manifestar para evitar desgaste, mesmo discordando", "score": 1}, {"label": "Assumo a tarefa sozinho(a) para garantir que seja feita do meu jeito", "score": 2}, {"label": "Levanto a questão no grupo para decidirmos juntos o melhor caminho", "score": 3}, {"label": "Converso diretamente com a pessoa, explico meu ponto de vista e busco um meio-termo", "score": 4}]}, {"id": "fit_03", "value": "Proatividade", "text": "Você percebe um problema que está afetando o trabalho, mas não há ninguém definido como responsável por ele. O que você faz?", "options": [{"label": "Prefiro não interferir, já que não é uma responsabilidade minha", "score": 1}, {"label": "Aviso alguém e me disponibilizo a ajudar se for preciso", "score": 3}, {"label": "Reporto o problema e já sugiro uma forma de resolver", "score": 4}, {"label": "Só me envolvo se for formalmente solicitado(a)", "score": 2}]}, {"id": "fit_04", "value": "Responsabilidade e comprometimento", "text": "Você percebe que não vai conseguir cumprir um prazo combinado. Qual sua atitude?", "options": [{"label": "Aviso com antecedência, explico o motivo e proponho um novo prazo", "score": 4}, {"label": "Espero que perguntem sobre o andamento para então informar", "score": 1}, {"label": "Entrego no prazo, mesmo que a qualidade fique comprometida", "score": 3}, {"label": "Só comunico o atraso quando o prazo já venceu", "score": 2}]}, {"id": "fit_05", "value": "Vontade de aprender", "text": "Você precisa aprender uma ferramenta ou processo novo para o trabalho. Como costuma agir?", "options": [{"label": "Busco aprender por conta própria antes mesmo de ser cobrado(a)", "score": 4}, {"label": "Levo mais tempo para me adaptar, mas chego lá", "score": 2}, {"label": "Aprendo com tranquilidade, seguindo o treinamento oferecido", "score": 3}, {"label": "Prefiro continuar usando o que já conheço, quando possível", "score": 1}]}, {"id": "fit_06", "value": "Determinação", "text": "Diante de um obstáculo real na execução de uma tarefa importante, o que mais representa você?", "options": [{"label": "Peço ajuda rapidamente para não travar meu progresso", "score": 3}, {"label": "Insisto e busco alternativas até encontrar uma solução", "score": 4}, {"label": "Tento resolver, mas se for muito difícil, deixo para depois", "score": 2}, {"label": "Tendo a desanimar quando encontro dificuldades maiores", "score": 1}]}, {"id": "fit_07", "value": "Maturidade para lidar com feedback", "text": "Um gestor aponta, diante de outras pessoas, um erro seu em uma entrega. Como você reage no momento?", "options": [{"label": "Fico incomodado(a), mas mantenho a postura e converso depois em particular", "score": 3}, {"label": "Escuto, reconheço o erro e já proponho como corrigir", "score": 4}, {"label": "Me justifico ali mesmo para deixar claro o que aconteceu", "score": 2}, {"label": "Fico remoendo o episódio, e isso atrapalha o resto do meu dia", "score": 1}]}, {"id": "fit_08", "value": "Inteligência emocional", "text": "Um cliente fala com você de forma ríspida por causa de um problema que não foi você quem causou. O que você faz?", "options": [{"label": "Respondo no mesmo tom, para me posicionar", "score": 1}, {"label": "Encerro o contato o mais rápido possível e repasso para outra pessoa", "score": 2}, {"label": "Mantenho a calma, escuto até o fim e foco em resolver o problema", "score": 4}, {"label": "Explico que não fui eu, mas ajudo a encaminhar a solução", "score": 3}]}, {"id": "fit_09", "value": "Resiliência", "text": "Você se dedicou a uma entrega importante e o resultado ficou bem abaixo do esperado. O que acontece depois?", "options": [{"label": "Analiso o que deu errado, ajusto a abordagem e tento de novo", "score": 4}, {"label": "Evito assumir algo parecido outra vez", "score": 1}, {"label": "Peço ajuda para entender o que faltou antes da próxima tentativa", "score": 3}, {"label": "Fico desanimado(a) por alguns dias, mas retomo", "score": 2}]}, {"id": "fit_10", "value": "Maturidade para lidar com pressão", "text": "Em uma semana de pressão alta, com metas apertadas e imprevistos, como você costuma se manter?", "options": [{"label": "Mantenho o foco no essencial e deixo o resto para depois", "score": 3}, {"label": "Organizo as prioridades, mantenho o ritmo e peço apoio quando preciso", "score": 4}, {"label": "Trabalho mais horas até normalizar, mesmo desgastado(a)", "score": 2}, {"label": "Perco rendimento e tenho dificuldade de retomar", "score": 1}]}, {"id": "fit_11", "value": "Estabilidade comportamental", "text": "Pense em como as pessoas que trabalham com você descreveriam seu comportamento no dia a dia:", "options": [{"label": "Costumo manter a postura, mesmo quando algo me incomoda", "score": 3}, {"label": "Meu humor varia bastante conforme o andamento do dia", "score": 1}, {"label": "Em dias mais pesados, as pessoas percebem pelo meu jeito", "score": 2}, {"label": "Sou a mesma pessoa nos dias bons e nos dias difíceis", "score": 4}]}, {"id": "fit_12", "value": "Convivência interpessoal", "text": "Você precisa trabalhar de perto com um colega de temperamento difícil, com quem já teve atritos. Como conduz?", "options": [{"label": "Evito o contato sempre que possível e trato só o essencial", "score": 2}, {"label": "Procuro entender o jeito dele e ajusto minha forma de me comunicar", "score": 4}, {"label": "Peço para não trabalhar com essa pessoa", "score": 1}, {"label": "Mantenho uma relação estritamente profissional e cumpro o combinado", "score": 3}]}, {"id": "fit_13", "value": "Ausência de ruído interno", "text": "Um colega começa a criticar outra pessoa da equipe durante uma conversa informal. O que você faz?", "options": [{"label": "Não entro no assunto e sugiro que ele fale diretamente com a pessoa", "score": 4}, {"label": "Comento depois com outras pessoas, para entender melhor o que houve", "score": 1}, {"label": "Escuto e também dou minha opinião sobre a situação", "score": 2}, {"label": "Escuto, mas não dou continuidade nem repasso para ninguém", "score": 3}]}, {"id": "fit_14", "value": "Ambiente leve e saudável", "text": "Depois de um desentendimento entre duas pessoas, o clima do time fica pesado. Qual é a sua atitude?", "options": [{"label": "Fico incomodado(a) e acabo comentando com outros o que achei", "score": 1}, {"label": "Sigo meu trabalho normalmente e deixo a poeira baixar", "score": 3}, {"label": "Converso com os envolvidos sobre o que cada um fez de errado", "score": 2}, {"label": "Ajudo a retomar o clima e mantenho o foco no trabalho, sem alimentar o assunto", "score": 4}]}, {"id": "fit_15", "value": "Perfil colaborativo", "text": "Você terminou suas tarefas do dia e percebe que um colega está sobrecarregado. O que faz?", "options": [{"label": "Pergunto ao gestor se devo apoiar", "score": 3}, {"label": "Sigo com demandas minhas, adiantando o dia seguinte", "score": 2}, {"label": "Ofereço ajuda no que estiver ao meu alcance", "score": 4}, {"label": "Considero que cada um responde pela sua parte", "score": 1}]}], "conhecimento": {"version": "1.1-AM", "questions": [{"id": "cg_01", "value": "Foco no cliente", "text": "Um cliente comenta nas redes da empresa reclamando de um serviço. Como você reage?", "options": [{"label": "Aviso a área responsável e deixo que ela decida se responde", "score": 3}, {"label": "Respondo com cordialidade, registro a reclamação e aciono a área responsável para resolver o caso com o cliente", "score": 4}, {"label": "Ignoro, pois atendimento não é função do marketing", "score": 1}, {"label": "Escondo ou apago o comentário para não prejudicar a imagem da empresa", "score": 2}]}, {"id": "cg_02", "value": "Planejamento de conteúdo", "text": "O que é um calendário editorial?", "options": [{"label": "A agenda de reuniões do marketing", "score": 2}, {"label": "Planejamento dos conteúdos com datas, canais, formatos e responsáveis, alinhado às campanhas e aos objetivos da empresa", "score": 4}, {"label": "Uma lista de datas comemorativas", "score": 3}, {"label": "Uma pasta com as artes prontas", "score": 1}]}, {"id": "cg_03", "value": "Briefing", "text": "Antes de produzir uma peça para uma campanha, o que não pode faltar?", "options": [{"label": "Briefing com objetivo, público, mensagem principal, canal, prazo e chamada para ação", "score": 4}, {"label": "Nada: a criatividade resolve na hora", "score": 1}, {"label": "Apenas as cores e a fonte da empresa", "score": 2}, {"label": "Uma peça de concorrente para copiar o estilo", "score": 3}]}, {"id": "cg_04", "value": "Métricas de redes sociais", "text": "Qual métrica mostra melhor se uma publicação despertou interesse no público?", "options": [{"label": "O horário em que foi publicada", "score": 2}, {"label": "O número de hashtags usadas", "score": 1}, {"label": "O número de seguidores da página", "score": 3}, {"label": "Engajamento (curtidas, comentários, compartilhamentos e salvamentos) em relação ao alcance", "score": 4}]}, {"id": "cg_05", "value": "Gestão de erros na comunicação", "text": "Você nota uma informação errada em uma publicação que já está no ar. Qual é a atitude correta?", "options": [{"label": "Corrigir ou retirar rapidamente, avisar o responsável e registrar o ajuste", "score": 4}, {"label": "Deixar no ar para não chamar atenção para o erro", "score": 1}, {"label": "Apagar a publicação sem avisar ninguém", "score": 2}, {"label": "Esperar para ver se alguém percebe", "score": 3}]}, {"id": "cg_06", "value": "Funil e resultados", "text": "Qual é a diferença entre alcance e conversão?", "options": [{"label": "Alcance é o número de curtidas e conversão é o número de seguidores", "score": 2}, {"label": "Conversão é a quantidade de publicações por mês", "score": 1}, {"label": "Alcance é quantas pessoas viram o conteúdo; conversão é quantas fizeram a ação desejada (contato, cadastro, compra)", "score": 4}, {"label": "São a mesma coisa em campanhas pagas", "score": 3}]}]}}, "AF": {"nome": "Auxiliar Financeiro", "version": "2.1-AF", "questions": [{"id": "fit_01", "value": "Trabalho em equipe", "text": "Durante um projeto em equipe, você discorda da forma como um colega está conduzindo uma tarefa. O que você faz?", "options": [{"label": "Prefiro não me manifestar para evitar desgaste, mesmo discordando", "score": 1}, {"label": "Assumo a tarefa sozinho(a) para garantir que seja feita do meu jeito", "score": 2}, {"label": "Levanto a questão no grupo para decidirmos juntos o melhor caminho", "score": 3}, {"label": "Converso diretamente com a pessoa, explico meu ponto de vista e busco um meio-termo", "score": 4}]}, {"id": "fit_03", "value": "Proatividade", "text": "Você percebe um problema que está afetando o trabalho, mas não há ninguém definido como responsável por ele. O que você faz?", "options": [{"label": "Prefiro não interferir, já que não é uma responsabilidade minha", "score": 1}, {"label": "Aviso alguém e me disponibilizo a ajudar se for preciso", "score": 3}, {"label": "Reporto o problema e já sugiro uma forma de resolver", "score": 4}, {"label": "Só me envolvo se for formalmente solicitado(a)", "score": 2}]}, {"id": "fit_04", "value": "Responsabilidade e comprometimento", "text": "Você percebe que não vai conseguir cumprir um prazo combinado. Qual sua atitude?", "options": [{"label": "Aviso com antecedência, explico o motivo e proponho um novo prazo", "score": 4}, {"label": "Espero que perguntem sobre o andamento para então informar", "score": 1}, {"label": "Entrego no prazo, mesmo que a qualidade fique comprometida", "score": 3}, {"label": "Só comunico o atraso quando o prazo já venceu", "score": 2}]}, {"id": "fit_05", "value": "Vontade de aprender", "text": "Você precisa aprender uma ferramenta ou processo novo para o trabalho. Como costuma agir?", "options": [{"label": "Busco aprender por conta própria antes mesmo de ser cobrado(a)", "score": 4}, {"label": "Levo mais tempo para me adaptar, mas chego lá", "score": 2}, {"label": "Aprendo com tranquilidade, seguindo o treinamento oferecido", "score": 3}, {"label": "Prefiro continuar usando o que já conheço, quando possível", "score": 1}]}, {"id": "fit_06", "value": "Determinação", "text": "Diante de um obstáculo real na execução de uma tarefa importante, o que mais representa você?", "options": [{"label": "Peço ajuda rapidamente para não travar meu progresso", "score": 3}, {"label": "Insisto e busco alternativas até encontrar uma solução", "score": 4}, {"label": "Tento resolver, mas se for muito difícil, deixo para depois", "score": 2}, {"label": "Tendo a desanimar quando encontro dificuldades maiores", "score": 1}]}, {"id": "fit_07", "value": "Maturidade para lidar com feedback", "text": "Um gestor aponta, diante de outras pessoas, um erro seu em uma entrega. Como você reage no momento?", "options": [{"label": "Fico incomodado(a), mas mantenho a postura e converso depois em particular", "score": 3}, {"label": "Escuto, reconheço o erro e já proponho como corrigir", "score": 4}, {"label": "Me justifico ali mesmo para deixar claro o que aconteceu", "score": 2}, {"label": "Fico remoendo o episódio, e isso atrapalha o resto do meu dia", "score": 1}]}, {"id": "fit_08", "value": "Inteligência emocional", "text": "Um cliente fala com você de forma ríspida por causa de um problema que não foi você quem causou. O que você faz?", "options": [{"label": "Respondo no mesmo tom, para me posicionar", "score": 1}, {"label": "Encerro o contato o mais rápido possível e repasso para outra pessoa", "score": 2}, {"label": "Mantenho a calma, escuto até o fim e foco em resolver o problema", "score": 4}, {"label": "Explico que não fui eu, mas ajudo a encaminhar a solução", "score": 3}]}, {"id": "fit_09", "value": "Resiliência", "text": "Você se dedicou a uma entrega importante e o resultado ficou bem abaixo do esperado. O que acontece depois?", "options": [{"label": "Analiso o que deu errado, ajusto a abordagem e tento de novo", "score": 4}, {"label": "Evito assumir algo parecido outra vez", "score": 1}, {"label": "Peço ajuda para entender o que faltou antes da próxima tentativa", "score": 3}, {"label": "Fico desanimado(a) por alguns dias, mas retomo", "score": 2}]}, {"id": "fit_10", "value": "Maturidade para lidar com pressão", "text": "Em uma semana de pressão alta, com metas apertadas e imprevistos, como você costuma se manter?", "options": [{"label": "Mantenho o foco no essencial e deixo o resto para depois", "score": 3}, {"label": "Organizo as prioridades, mantenho o ritmo e peço apoio quando preciso", "score": 4}, {"label": "Trabalho mais horas até normalizar, mesmo desgastado(a)", "score": 2}, {"label": "Perco rendimento e tenho dificuldade de retomar", "score": 1}]}, {"id": "fit_11", "value": "Estabilidade comportamental", "text": "Pense em como as pessoas que trabalham com você descreveriam seu comportamento no dia a dia:", "options": [{"label": "Costumo manter a postura, mesmo quando algo me incomoda", "score": 3}, {"label": "Meu humor varia bastante conforme o andamento do dia", "score": 1}, {"label": "Em dias mais pesados, as pessoas percebem pelo meu jeito", "score": 2}, {"label": "Sou a mesma pessoa nos dias bons e nos dias difíceis", "score": 4}]}, {"id": "fit_12", "value": "Convivência interpessoal", "text": "Você precisa trabalhar de perto com um colega de temperamento difícil, com quem já teve atritos. Como conduz?", "options": [{"label": "Evito o contato sempre que possível e trato só o essencial", "score": 2}, {"label": "Procuro entender o jeito dele e ajusto minha forma de me comunicar", "score": 4}, {"label": "Peço para não trabalhar com essa pessoa", "score": 1}, {"label": "Mantenho uma relação estritamente profissional e cumpro o combinado", "score": 3}]}, {"id": "fit_13", "value": "Ausência de ruído interno", "text": "Um colega começa a criticar outra pessoa da equipe durante uma conversa informal. O que você faz?", "options": [{"label": "Não entro no assunto e sugiro que ele fale diretamente com a pessoa", "score": 4}, {"label": "Comento depois com outras pessoas, para entender melhor o que houve", "score": 1}, {"label": "Escuto e também dou minha opinião sobre a situação", "score": 2}, {"label": "Escuto, mas não dou continuidade nem repasso para ninguém", "score": 3}]}, {"id": "fit_14", "value": "Ambiente leve e saudável", "text": "Depois de um desentendimento entre duas pessoas, o clima do time fica pesado. Qual é a sua atitude?", "options": [{"label": "Fico incomodado(a) e acabo comentando com outros o que achei", "score": 1}, {"label": "Sigo meu trabalho normalmente e deixo a poeira baixar", "score": 3}, {"label": "Converso com os envolvidos sobre o que cada um fez de errado", "score": 2}, {"label": "Ajudo a retomar o clima e mantenho o foco no trabalho, sem alimentar o assunto", "score": 4}]}, {"id": "fit_15", "value": "Perfil colaborativo", "text": "Você terminou suas tarefas do dia e percebe que um colega está sobrecarregado. O que faz?", "options": [{"label": "Pergunto ao gestor se devo apoiar", "score": 3}, {"label": "Sigo com demandas minhas, adiantando o dia seguinte", "score": 2}, {"label": "Ofereço ajuda no que estiver ao meu alcance", "score": 4}, {"label": "Considero que cada um responde pela sua parte", "score": 1}]}], "conhecimento": {"version": "1.1-AF", "questions": [{"id": "cg_01", "value": "Contas a pagar e a receber", "text": "Qual é a diferença entre contas a pagar e contas a receber?", "options": [{"label": "Contas a receber são os valores que a empresa já recebeu e guardou no caixa", "score": 1}, {"label": "Contas a pagar são as obrigações da empresa com fornecedores e despesas; contas a receber são os valores que os clientes devem à empresa", "score": 4}, {"label": "São o mesmo controle, apenas com nomes diferentes", "score": 2}, {"label": "Contas a pagar são só os salários e contas a receber são só os impostos", "score": 3}]}, {"id": "cg_02", "value": "Conciliação bancária", "text": "O que é conciliação bancária?", "options": [{"label": "Comparar os lançamentos do controle financeiro com o extrato do banco, identificando e corrigindo as diferenças", "score": 4}, {"label": "Abrir uma conta nova para separar as despesas", "score": 1}, {"label": "Pedir ao banco um extrato todo mês e arquivá-lo", "score": 2}, {"label": "Conferir apenas o saldo final do extrato uma vez por ano", "score": 3}]}, {"id": "cg_03", "value": "Fluxo de caixa", "text": "Para que serve o fluxo de caixa?", "options": [{"label": "Guardar os comprovantes em ordem de data", "score": 1}, {"label": "Calcular o lucro anual para a declaração de imposto", "score": 2}, {"label": "Registrar somente as vendas realizadas no mês", "score": 3}, {"label": "Acompanhar as entradas e saídas de dinheiro por período, para prever o saldo e evitar faltar caixa", "score": 4}]}, {"id": "cg_04", "value": "Conferência antes do pagamento", "text": "Antes de pagar um boleto de fornecedor, o que não pode faltar?", "options": [{"label": "Pagar assim que chega, para não correr risco de multa", "score": 2}, {"label": "Conferir se o produto ou serviço foi recebido, se valor, vencimento e beneficiário batem com o pedido ou a nota fiscal e se há aprovação do responsável", "score": 4}, {"label": "Pagar quando o fornecedor ligar cobrando, sem conferir", "score": 1}, {"label": "Conferir apenas o valor e o vencimento", "score": 3}]}, {"id": "cg_05", "value": "Erro em pagamento", "text": "Você percebe que fez um pagamento em duplicidade por engano. O que faz?", "options": [{"label": "Aviso imediatamente o gestor, busco a devolução ou a compensação com o fornecedor, registro a ocorrência e ajusto o controle", "score": 4}, {"label": "Não comento nada, pois ninguém percebeu", "score": 1}, {"label": "Aviso o fornecedor e espero que ele devolva, sem informar o gestor", "score": 3}, {"label": "Compenso no próximo pagamento sem avisar ninguém", "score": 2}]}, {"id": "cg_06", "value": "Sigilo das informações", "text": "Você tem acesso a dados financeiros confidenciais (salários, margens, contratos). Um colega pergunta quanto outra pessoa da equipe recebe. O que faz?", "options": [{"label": "Conto, desde que ele prometa não comentar com ninguém", "score": 2}, {"label": "Conto, porque são todos colegas da mesma empresa", "score": 1}, {"label": "Explico com educação que essa informação é confidencial e sugiro que ele procure o RH ou o gestor, se tiver alguma dúvida", "score": 4}, {"label": "Digo que não posso falar, mas deixo escapar alguma pista", "score": 3}]}]}}, "VI": {"nome": "Vendedor(a) Interno(a)", "version": "2.1-VI", "questions": [{"id": "fit_01", "value": "Trabalho em equipe", "text": "Durante um projeto em equipe, você discorda da forma como um colega está conduzindo uma tarefa. O que você faz?", "options": [{"label": "Prefiro não me manifestar para evitar desgaste, mesmo discordando", "score": 1}, {"label": "Assumo a tarefa sozinho(a) para garantir que seja feita do meu jeito", "score": 2}, {"label": "Levanto a questão no grupo para decidirmos juntos o melhor caminho", "score": 3}, {"label": "Converso diretamente com a pessoa, explico meu ponto de vista e busco um meio-termo", "score": 4}]}, {"id": "fit_03", "value": "Proatividade", "text": "Você percebe um problema que está afetando o trabalho, mas não há ninguém definido como responsável por ele. O que você faz?", "options": [{"label": "Prefiro não interferir, já que não é uma responsabilidade minha", "score": 1}, {"label": "Aviso alguém e me disponibilizo a ajudar se for preciso", "score": 3}, {"label": "Reporto o problema e já sugiro uma forma de resolver", "score": 4}, {"label": "Só me envolvo se for formalmente solicitado(a)", "score": 2}]}, {"id": "fit_04", "value": "Responsabilidade e comprometimento", "text": "Você percebe que não vai conseguir cumprir um prazo combinado. Qual sua atitude?", "options": [{"label": "Aviso com antecedência, explico o motivo e proponho um novo prazo", "score": 4}, {"label": "Espero que perguntem sobre o andamento para então informar", "score": 1}, {"label": "Entrego no prazo, mesmo que a qualidade fique comprometida", "score": 3}, {"label": "Só comunico o atraso quando o prazo já venceu", "score": 2}]}, {"id": "fit_05", "value": "Vontade de aprender", "text": "Você precisa aprender uma ferramenta ou processo novo para o trabalho. Como costuma agir?", "options": [{"label": "Busco aprender por conta própria antes mesmo de ser cobrado(a)", "score": 4}, {"label": "Levo mais tempo para me adaptar, mas chego lá", "score": 2}, {"label": "Aprendo com tranquilidade, seguindo o treinamento oferecido", "score": 3}, {"label": "Prefiro continuar usando o que já conheço, quando possível", "score": 1}]}, {"id": "fit_06", "value": "Determinação", "text": "Diante de um obstáculo real na execução de uma tarefa importante, o que mais representa você?", "options": [{"label": "Peço ajuda rapidamente para não travar meu progresso", "score": 3}, {"label": "Insisto e busco alternativas até encontrar uma solução", "score": 4}, {"label": "Tento resolver, mas se for muito difícil, deixo para depois", "score": 2}, {"label": "Tendo a desanimar quando encontro dificuldades maiores", "score": 1}]}, {"id": "fit_07", "value": "Maturidade para lidar com feedback", "text": "Um gestor aponta, diante de outras pessoas, um erro seu em uma entrega. Como você reage no momento?", "options": [{"label": "Fico incomodado(a), mas mantenho a postura e converso depois em particular", "score": 3}, {"label": "Escuto, reconheço o erro e já proponho como corrigir", "score": 4}, {"label": "Me justifico ali mesmo para deixar claro o que aconteceu", "score": 2}, {"label": "Fico remoendo o episódio, e isso atrapalha o resto do meu dia", "score": 1}]}, {"id": "fit_08", "value": "Inteligência emocional", "text": "Um cliente fala com você de forma ríspida por causa de um problema que não foi você quem causou. O que você faz?", "options": [{"label": "Respondo no mesmo tom, para me posicionar", "score": 1}, {"label": "Encerro o contato o mais rápido possível e repasso para outra pessoa", "score": 2}, {"label": "Mantenho a calma, escuto até o fim e foco em resolver o problema", "score": 4}, {"label": "Explico que não fui eu, mas ajudo a encaminhar a solução", "score": 3}]}, {"id": "fit_09", "value": "Resiliência", "text": "Você se dedicou a uma entrega importante e o resultado ficou bem abaixo do esperado. O que acontece depois?", "options": [{"label": "Analiso o que deu errado, ajusto a abordagem e tento de novo", "score": 4}, {"label": "Evito assumir algo parecido outra vez", "score": 1}, {"label": "Peço ajuda para entender o que faltou antes da próxima tentativa", "score": 3}, {"label": "Fico desanimado(a) por alguns dias, mas retomo", "score": 2}]}, {"id": "fit_10", "value": "Maturidade para lidar com pressão", "text": "Em uma semana de pressão alta, com metas apertadas e imprevistos, como você costuma se manter?", "options": [{"label": "Mantenho o foco no essencial e deixo o resto para depois", "score": 3}, {"label": "Organizo as prioridades, mantenho o ritmo e peço apoio quando preciso", "score": 4}, {"label": "Trabalho mais horas até normalizar, mesmo desgastado(a)", "score": 2}, {"label": "Perco rendimento e tenho dificuldade de retomar", "score": 1}]}, {"id": "fit_11", "value": "Estabilidade comportamental", "text": "Pense em como as pessoas que trabalham com você descreveriam seu comportamento no dia a dia:", "options": [{"label": "Costumo manter a postura, mesmo quando algo me incomoda", "score": 3}, {"label": "Meu humor varia bastante conforme o andamento do dia", "score": 1}, {"label": "Em dias mais pesados, as pessoas percebem pelo meu jeito", "score": 2}, {"label": "Sou a mesma pessoa nos dias bons e nos dias difíceis", "score": 4}]}, {"id": "fit_12", "value": "Convivência interpessoal", "text": "Você precisa trabalhar de perto com um colega de temperamento difícil, com quem já teve atritos. Como conduz?", "options": [{"label": "Evito o contato sempre que possível e trato só o essencial", "score": 2}, {"label": "Procuro entender o jeito dele e ajusto minha forma de me comunicar", "score": 4}, {"label": "Peço para não trabalhar com essa pessoa", "score": 1}, {"label": "Mantenho uma relação estritamente profissional e cumpro o combinado", "score": 3}]}, {"id": "fit_13", "value": "Ausência de ruído interno", "text": "Um colega começa a criticar outra pessoa da equipe durante uma conversa informal. O que você faz?", "options": [{"label": "Não entro no assunto e sugiro que ele fale diretamente com a pessoa", "score": 4}, {"label": "Comento depois com outras pessoas, para entender melhor o que houve", "score": 1}, {"label": "Escuto e também dou minha opinião sobre a situação", "score": 2}, {"label": "Escuto, mas não dou continuidade nem repasso para ninguém", "score": 3}]}, {"id": "fit_14", "value": "Ambiente leve e saudável", "text": "Depois de um desentendimento entre duas pessoas, o clima do time fica pesado. Qual é a sua atitude?", "options": [{"label": "Fico incomodado(a) e acabo comentando com outros o que achei", "score": 1}, {"label": "Sigo meu trabalho normalmente e deixo a poeira baixar", "score": 3}, {"label": "Converso com os envolvidos sobre o que cada um fez de errado", "score": 2}, {"label": "Ajudo a retomar o clima e mantenho o foco no trabalho, sem alimentar o assunto", "score": 4}]}, {"id": "fit_15", "value": "Perfil colaborativo", "text": "Você terminou suas tarefas do dia e percebe que um colega está sobrecarregado. O que faz?", "options": [{"label": "Pergunto ao gestor se devo apoiar", "score": 3}, {"label": "Sigo com demandas minhas, adiantando o dia seguinte", "score": 2}, {"label": "Ofereço ajuda no que estiver ao meu alcance", "score": 4}, {"label": "Considero que cada um responde pela sua parte", "score": 1}]}], "conhecimento": {"version": "1.1-VI", "questions": [{"id": "cg_01", "value": "Foco no cliente", "text": "Um cliente interessado em locar um equipamento pede uma condição que foge da tabela e do que você pode oferecer. Como você reage?", "options": [{"label": "Digo que a tabela é fixa e que não há o que negociar", "score": 1}, {"label": "Escuto o que ele precisa, explico o que é possível e busco com o gestor uma alternativa que funcione para os dois lados", "score": 4}, {"label": "Encaminho o pedido ao gestor e aguardo a resposta para só então retornar ao cliente", "score": 3}, {"label": "Prometo a condição para não perder a venda e resolvo depois internamente", "score": 2}]}, {"id": "cg_02", "value": "Etapas da venda", "text": "Qual sequência representa melhor as etapas de um processo de vendas?", "options": [{"label": "Prospecção, qualificação, diagnóstico da necessidade, proposta, negociação, fechamento e pós-venda", "score": 4}, {"label": "Apresentação do produto, desconto e fechamento", "score": 2}, {"label": "Esperar o cliente chamar, enviar o preço e aguardar a resposta", "score": 1}, {"label": "Prospecção, proposta, negociação e fechamento", "score": 3}]}, {"id": "cg_03", "value": "Diagnóstico da necessidade", "text": "Antes de enviar uma proposta de locação a um cliente novo, o que é mais importante fazer?", "options": [{"label": "Enviar a tabela completa para o cliente escolher sozinho", "score": 3}, {"label": "Enviar logo o menor preço para ganhar a confiança", "score": 2}, {"label": "Esperar o cliente dizer o que quer, sem fazer perguntas", "score": 1}, {"label": "Entender a obra ou a necessidade (tipo de equipamento, período de uso, local e quem decide) para indicar a solução certa", "score": 4}]}, {"id": "cg_04", "value": "Objeções e negociação", "text": "O cliente diz que o preço está alto. Qual é a melhor abordagem?", "options": [{"label": "Entender o motivo da objeção, mostrar o valor (disponibilidade, suporte, qualidade) e só então avaliar condições dentro do que a empresa permite", "score": 4}, {"label": "Reduzir o preço imediatamente para fechar", "score": 2}, {"label": "Pedir autorização ao gestor para dar desconto na hora", "score": 3}, {"label": "Dizer que o preço é fixo e encerrar a conversa", "score": 1}]}, {"id": "cg_05", "value": "CRM e rotina comercial", "text": "Para que serve o CRM no dia a dia de vendas?", "options": [{"label": "Mostrar ao gestor que estou trabalhando", "score": 2}, {"label": "Guardar os telefones dos clientes", "score": 3}, {"label": "Registrar contatos, etapas, propostas e follow-ups para acompanhar cada oportunidade sem perder prazos", "score": 4}, {"label": "Serve apenas para a equipe de TI", "score": 1}]}, {"id": "cg_06", "value": "Indicadores de vendas", "text": "Qual indicador mostra melhor o desempenho de vendas dentro do funil?", "options": [{"label": "Quantidade de horas trabalhadas", "score": 1}, {"label": "Taxa de conversão: quantas propostas enviadas viram negócios fechados", "score": 4}, {"label": "Quantidade de clientes cadastrados", "score": 2}, {"label": "Quantidade de ligações feitas no dia", "score": 3}]}]}}, "GER": {"nome": "Não tenho certeza / outra vaga", "version": "2.1-GER", "questions": [{"id": "fit_01", "value": "Trabalho em equipe", "text": "Durante um projeto em equipe, você discorda da forma como um colega está conduzindo uma tarefa. O que você faz?", "options": [{"label": "Prefiro não me manifestar para evitar desgaste, mesmo discordando", "score": 1}, {"label": "Assumo a tarefa sozinho(a) para garantir que seja feita do meu jeito", "score": 2}, {"label": "Levanto a questão no grupo para decidirmos juntos o melhor caminho", "score": 3}, {"label": "Converso diretamente com a pessoa, explico meu ponto de vista e busco um meio-termo", "score": 4}]}, {"id": "fit_03", "value": "Proatividade", "text": "Você percebe um problema que está afetando o trabalho, mas não há ninguém definido como responsável por ele. O que você faz?", "options": [{"label": "Prefiro não interferir, já que não é uma responsabilidade minha", "score": 1}, {"label": "Aviso alguém e me disponibilizo a ajudar se for preciso", "score": 3}, {"label": "Reporto o problema e já sugiro uma forma de resolver", "score": 4}, {"label": "Só me envolvo se for formalmente solicitado(a)", "score": 2}]}, {"id": "fit_04", "value": "Responsabilidade e comprometimento", "text": "Você percebe que não vai conseguir cumprir um prazo combinado. Qual sua atitude?", "options": [{"label": "Aviso com antecedência, explico o motivo e proponho um novo prazo", "score": 4}, {"label": "Espero que perguntem sobre o andamento para então informar", "score": 1}, {"label": "Entrego no prazo, mesmo que a qualidade fique comprometida", "score": 3}, {"label": "Só comunico o atraso quando o prazo já venceu", "score": 2}]}, {"id": "fit_05", "value": "Vontade de aprender", "text": "Você precisa aprender uma ferramenta ou processo novo para o trabalho. Como costuma agir?", "options": [{"label": "Busco aprender por conta própria antes mesmo de ser cobrado(a)", "score": 4}, {"label": "Levo mais tempo para me adaptar, mas chego lá", "score": 2}, {"label": "Aprendo com tranquilidade, seguindo o treinamento oferecido", "score": 3}, {"label": "Prefiro continuar usando o que já conheço, quando possível", "score": 1}]}, {"id": "fit_06", "value": "Determinação", "text": "Diante de um obstáculo real na execução de uma tarefa importante, o que mais representa você?", "options": [{"label": "Peço ajuda rapidamente para não travar meu progresso", "score": 3}, {"label": "Insisto e busco alternativas até encontrar uma solução", "score": 4}, {"label": "Tento resolver, mas se for muito difícil, deixo para depois", "score": 2}, {"label": "Tendo a desanimar quando encontro dificuldades maiores", "score": 1}]}, {"id": "fit_07", "value": "Maturidade para lidar com feedback", "text": "Um gestor aponta, diante de outras pessoas, um erro seu em uma entrega. Como você reage no momento?", "options": [{"label": "Fico incomodado(a), mas mantenho a postura e converso depois em particular", "score": 3}, {"label": "Escuto, reconheço o erro e já proponho como corrigir", "score": 4}, {"label": "Me justifico ali mesmo para deixar claro o que aconteceu", "score": 2}, {"label": "Fico remoendo o episódio, e isso atrapalha o resto do meu dia", "score": 1}]}, {"id": "fit_08", "value": "Inteligência emocional", "text": "Um cliente fala com você de forma ríspida por causa de um problema que não foi você quem causou. O que você faz?", "options": [{"label": "Respondo no mesmo tom, para me posicionar", "score": 1}, {"label": "Encerro o contato o mais rápido possível e repasso para outra pessoa", "score": 2}, {"label": "Mantenho a calma, escuto até o fim e foco em resolver o problema", "score": 4}, {"label": "Explico que não fui eu, mas ajudo a encaminhar a solução", "score": 3}]}, {"id": "fit_09", "value": "Resiliência", "text": "Você se dedicou a uma entrega importante e o resultado ficou bem abaixo do esperado. O que acontece depois?", "options": [{"label": "Analiso o que deu errado, ajusto a abordagem e tento de novo", "score": 4}, {"label": "Evito assumir algo parecido outra vez", "score": 1}, {"label": "Peço ajuda para entender o que faltou antes da próxima tentativa", "score": 3}, {"label": "Fico desanimado(a) por alguns dias, mas retomo", "score": 2}]}, {"id": "fit_10", "value": "Maturidade para lidar com pressão", "text": "Em uma semana de pressão alta, com metas apertadas e imprevistos, como você costuma se manter?", "options": [{"label": "Mantenho o foco no essencial e deixo o resto para depois", "score": 3}, {"label": "Organizo as prioridades, mantenho o ritmo e peço apoio quando preciso", "score": 4}, {"label": "Trabalho mais horas até normalizar, mesmo desgastado(a)", "score": 2}, {"label": "Perco rendimento e tenho dificuldade de retomar", "score": 1}]}, {"id": "fit_11", "value": "Estabilidade comportamental", "text": "Pense em como as pessoas que trabalham com você descreveriam seu comportamento no dia a dia:", "options": [{"label": "Costumo manter a postura, mesmo quando algo me incomoda", "score": 3}, {"label": "Meu humor varia bastante conforme o andamento do dia", "score": 1}, {"label": "Em dias mais pesados, as pessoas percebem pelo meu jeito", "score": 2}, {"label": "Sou a mesma pessoa nos dias bons e nos dias difíceis", "score": 4}]}, {"id": "fit_12", "value": "Convivência interpessoal", "text": "Você precisa trabalhar de perto com um colega de temperamento difícil, com quem já teve atritos. Como conduz?", "options": [{"label": "Evito o contato sempre que possível e trato só o essencial", "score": 2}, {"label": "Procuro entender o jeito dele e ajusto minha forma de me comunicar", "score": 4}, {"label": "Peço para não trabalhar com essa pessoa", "score": 1}, {"label": "Mantenho uma relação estritamente profissional e cumpro o combinado", "score": 3}]}, {"id": "fit_13", "value": "Ausência de ruído interno", "text": "Um colega começa a criticar outra pessoa da equipe durante uma conversa informal. O que você faz?", "options": [{"label": "Não entro no assunto e sugiro que ele fale diretamente com a pessoa", "score": 4}, {"label": "Comento depois com outras pessoas, para entender melhor o que houve", "score": 1}, {"label": "Escuto e também dou minha opinião sobre a situação", "score": 2}, {"label": "Escuto, mas não dou continuidade nem repasso para ninguém", "score": 3}]}, {"id": "fit_14", "value": "Ambiente leve e saudável", "text": "Depois de um desentendimento entre duas pessoas, o clima do time fica pesado. Qual é a sua atitude?", "options": [{"label": "Fico incomodado(a) e acabo comentando com outros o que achei", "score": 1}, {"label": "Sigo meu trabalho normalmente e deixo a poeira baixar", "score": 3}, {"label": "Converso com os envolvidos sobre o que cada um fez de errado", "score": 2}, {"label": "Ajudo a retomar o clima e mantenho o foco no trabalho, sem alimentar o assunto", "score": 4}]}, {"id": "fit_15", "value": "Perfil colaborativo", "text": "Você terminou suas tarefas do dia e percebe que um colega está sobrecarregado. O que faz?", "options": [{"label": "Pergunto ao gestor se devo apoiar", "score": 3}, {"label": "Sigo com demandas minhas, adiantando o dia seguinte", "score": 2}, {"label": "Ofereço ajuda no que estiver ao meu alcance", "score": 4}, {"label": "Considero que cada um responde pela sua parte", "score": 1}]}], "conhecimento": {"version": "1.1-GER", "questions": [{"id": "cg_01", "value": "Foco no cliente", "text": "Um cliente entra em contato com uma necessidade que não estava prevista no combinado inicial. Como você reage?", "options": [{"label": "Escuto a necessidade e busco, dentro do possível, uma solução que atenda o cliente", "score": 4}, {"label": "Encaminho a demanda para quem pode resolver e acompanho o andamento", "score": 3}, {"label": "Tento resolver sozinho(a), mesmo sem ter certeza se está dentro do que pode ser feito", "score": 2}, {"label": "Explico que não é possível atender e sigo apenas o que foi combinado", "score": 1}]}]}}};
+var VAGAS = [{"nome": "Mecânico Externo", "code": "ME"}, {"nome": "Motorista", "code": "MO"}, {"nome": "Assistente Comercial", "code": "AC"}, {"nome": "Assistente de Marketing", "code": "AM"}, {"nome": "Auxiliar Financeiro", "code": "AF"}, {"nome": "Vendedor(a) Interno(a)", "code": "VI"}, {"nome": "Não tenho certeza / outra vaga", "code": "GER"}];
+var DISC = [{"id": "disc_01", "tema": "Tomada de decisão sob pressão", "text": "Um cliente importante pede um retorno urgente e as informações que você tem estão incompletas. O que você faz?", "options": [{"dim": "D", "label": "Decido com o que tenho em mãos e assumo a responsabilidade pelo resultado"}, {"dim": "I", "label": "Falo direto com as pessoas certas e resolvo na conversa até destravar"}, {"dim": "S", "label": "Dou um retorno provisório ao cliente e sigo o processo já combinado com a equipe"}, {"dim": "C", "label": "Confiro rapidamente o que falta antes de me comprometer com qualquer resposta"}]}, {"id": "disc_02", "tema": "Trabalho em equipe", "text": "Em um trabalho em equipe, o papel que você naturalmente costuma assumir é o de:", "options": [{"dim": "D", "label": "Puxar o ritmo e cobrar as entregas para o grupo não perder o prazo"}, {"dim": "I", "label": "Integrar as pessoas, manter o clima leve e a comunicação circulando"}, {"dim": "S", "label": "Dar suporte a quem precisa e evitar que alguém fique sobrecarregado"}, {"dim": "C", "label": "Organizar as informações e conferir se tudo está sendo feito do jeito combinado"}]}, {"id": "disc_03", "tema": "Resolução de problemas", "text": "Um problema que já aconteceu antes volta a aparecer no seu dia a dia. Sua reação é:", "options": [{"dim": "D", "label": "Atacar a causa de frente e mudar o que for preciso para encerrar o assunto"}, {"dim": "I", "label": "Reunir quem está envolvido e construir a solução junto"}, {"dim": "S", "label": "Resolver o caso atual sem provocar mudanças bruscas na rotina do time"}, {"dim": "C", "label": "Mapear por que o problema se repete antes de propor qualquer mudança"}]}, {"id": "disc_04", "tema": "Mudanças de prioridade", "text": "Sua prioridade do dia muda de última hora. Como você costuma reagir?", "options": [{"dim": "D", "label": "Redireciono na hora e já defino o que vai ficar para depois"}, {"dim": "I", "label": "Alinho rapidamente com as pessoas afetadas e sigo em frente"}, {"dim": "S", "label": "Preciso de um tempo para reorganizar, mas me adapto sem resistência"}, {"dim": "C", "label": "Peço clareza sobre o novo critério de prioridade antes de mudar meu plano"}]}, {"id": "disc_05", "tema": "Comunicação profissional", "text": "Ao comunicar um assunto delicado no trabalho, você tende a:", "options": [{"dim": "D", "label": "Ser direto e objetivo, mesmo que a mensagem seja dura"}, {"dim": "I", "label": "Usar o relacionamento e o tom certo para que a mensagem seja bem recebida"}, {"dim": "S", "label": "Falar com cuidado, preservando a relação e evitando confronto"}, {"dim": "C", "label": "Preparar os dados e apresentar os fatos para sustentar o que vai dizer"}]}, {"id": "disc_06", "tema": "Organização e execução de tarefas", "text": "Sobre a forma como você organiza suas tarefas, o que mais se aproxima de você?", "options": [{"dim": "D", "label": "Foco no que gera resultado mais rápido e vou ajustando no caminho"}, {"dim": "I", "label": "Trabalho bem com flexibilidade, apoiado em combinados e lembretes"}, {"dim": "S", "label": "Mantenho uma rotina estável e sigo a mesma ordem todos os dias"}, {"dim": "C", "label": "Uso listas, planilhas e checklists para controlar cada etapa"}]}];
+var STEPS = ["step-apresentacao","step-cadastro","step-q","step-revisao","step-fim"];
+function $(id){return document.getElementById(id);}
+var sel = $("f-vaga");
+VAGAS.forEach(function(v){ var o=document.createElement("option"); o.value=v.code; o.textContent=v.nome; sel.appendChild(o); });
 
-  var DEADLINE = "18/09/2026";
+var banco=null, bancoCod=null, fila=[], i=0, atual="step-apresentacao", submitting=false, submitted=false, lastPayload=null;
+var respDisc={}, respFit={};
 
-  var GOOGLE_FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdI0jPhTx_K8NOnZoLm2_xqTybAYphBcxreIdQIqnHgJqjf4Q/viewform";
+function shuffle(a){ a=a.slice(); for(var k=a.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=a[k]; a[k]=a[j]; a[j]=t; } return a; }
+var discFila = DISC.map(function(q){ return {tipo:"disc", id:q.id, tema:q.tema, text:q.text, options:shuffle(q.options)}; });
 
-  var VAGA_LABELS = {
-    "Assistente Comercial": "Assistente Comercial",
-    "Vendedor Interno": "Vendedor(a) Interno(a)",
-    "Assistente de Marketing": "Assistente de Marketing"
-  };
-
-  var ENTRY = {
-    nome: "1515992586",
-    vaga: "1252849523",
-    whats: "1096012252",
-    email: "1037350586",
-    disc: [
-      ["30986116", "2115165254"],
-      ["463231065", "1758617664"],
-      ["1590375011", "107511620"],
-      ["1846904286", "313497170"],
-      ["180309567", "337212899"],
-      ["91326492", "135261406"],
-      ["1013880948", "1437080127"],
-      ["1505116552", "1994519581"],
-      ["1241652087", "868010881"],
-      ["1252098286", "1399477611"],
-      ["1585599738", "1264714220"],
-      ["1934038014", "1423401840"]
-    ],
-    fit: [
-      "926976030", "1584453905", "1889691293", "2024437224", "21317464",
-      "1349090727", "1975053789", "1912314863", "1589552477", "237083571",
-      "1694848801", "653201507"
-    ],
-    aberta1: "291004926",
-    aberta2: "2081723482"
-  };
-
-  var DISC_BLOCKS = [
-    [["Decidido","D"],["Entusiasmado","I"],["Paciente","S"],["Preciso","C"]],
-    [["Direto","D"],["Comunicativo","I"],["Calmo","S"],["Analítico","C"]],
-    [["Competitivo","D"],["Persuasivo","I"],["Leal","S"],["Cauteloso","C"]],
-    [["Ousado","D"],["Sociável","I"],["Constante","S"],["Organizado","C"]],
-    [["Determinado","D"],["Otimista","I"],["Cooperativo","S"],["Detalhista","C"]],
-    [["Assertivo","D"],["Expressivo","I"],["Bom ouvinte","S"],["Sistemático","C"]],
-    [["Independente","D"],["Espontâneo","I"],["Estável","S"],["Criterioso","C"]],
-    [["Exigente","D"],["Inspirador","I"],["Tranquilo","S"],["Formal","C"]],
-    [["Corajoso","D"],["Carismático","I"],["Previsível","S"],["Lógico","C"]],
-    [["Objetivo","D"],["Animado","I"],["Consistente","S"],["Rigoroso","C"]],
-    [["Enérgico","D"],["Extrovertido","I"],["Conciliador","S"],["Perfeccionista","C"]],
-    [["Autoconfiante","D"],["Popular","I"],["Disciplinado","S"],["Metódico","C"]]
-  ];
-
-  var LIKERT_ITEMS = [
-    "Gosto de seguir processos e checklists definidos para executar minhas tarefas.",
-    "Cumprir prazos é algo que levo muito a sério, mesmo sob pressão.",
-    "Tenho facilidade e interesse em aprender novos sistemas e ferramentas (CRM, planilhas, softwares).",
-    "Prefiro ambientes de trabalho com metas claras e indicadores de resultado.",
-    "Sinto-me confortável me comunicando de forma direta e objetiva com clientes e colegas.",
-    "Gosto de organizar informações e manter registros atualizados.",
-    "Tenho facilidade para aprender coisas novas rapidamente.",
-    "Prefiro trabalhar em equipe a trabalhar sozinho(a).",
-    "Consigo manter o foco mesmo quando preciso lidar com várias demandas ao mesmo tempo.",
-    "Sinto-me à vontade para tomar decisões com autonomia, sem precisar de supervisão constante.",
-    "Vejo feedback e cobrança por resultados como algo positivo para o meu desenvolvimento.",
-    "Gosto de atender e dar suporte a clientes, mesmo em situações mais desafiadoras."
-  ];
-
-  var state = {
-    nome: "", vaga: "", whats: "", email: "",
-    disc: DISC_BLOCKS.map(function () { return { mais: null, menos: null }; }),
-    likert: LIKERT_ITEMS.map(function () { return null; }),
-    open1: "", open2: ""
-  };
-
-  var discContainer = document.getElementById("discContainer");
-  DISC_BLOCKS.forEach(function (words, bi) {
-    var block = document.createElement("div");
-    block.className = "disc-block";
-    block.innerHTML =
-      '<div class="disc-block-head"><span class="num">Bloco ' + (bi + 1) + ' de 12</span>' +
-      '<span class="disc-status incomplete" id="discStatus' + bi + '">pendente</span></div>' +
-      '<div class="disc-cols-head"><span></span><span>Mais</span><span>Menos</span></div>';
-    words.forEach(function (w, wi) {
-      var row = document.createElement("div");
-      row.className = "disc-row";
-      row.innerHTML =
-        '<span class="disc-word">' + w[0] + '</span>' +
-        '<button type="button" class="pick-btn mais" data-b="' + bi + '" data-w="' + wi + '" aria-pressed="false">Mais</button>' +
-        '<button type="button" class="pick-btn menos" data-b="' + bi + '" data-w="' + wi + '" aria-pressed="false">Menos</button>';
-      block.appendChild(row);
-    });
-    discContainer.appendChild(block);
-  });
-
-  discContainer.addEventListener("click", function (e) {
-    var btn = e.target.closest(".pick-btn");
-    if (!btn) return;
-    var b = parseInt(btn.dataset.b, 10), w = parseInt(btn.dataset.w, 10);
-    var col = btn.classList.contains("mais") ? "mais" : "menos";
-    var other = col === "mais" ? "menos" : "mais";
-    if (state.disc[b][other] === w) state.disc[b][other] = null;
-    state.disc[b][col] = w;
-    renderDiscBlock(b);
-    updateAll();
-  });
-
-  function renderDiscBlock(b) {
-    var block = discContainer.children[b];
-    var rows = block.querySelectorAll(".disc-row");
-    rows.forEach(function (row, wi) {
-      row.querySelector(".mais").setAttribute("aria-pressed", state.disc[b].mais === wi ? "true" : "false");
-      row.querySelector(".menos").setAttribute("aria-pressed", state.disc[b].menos === wi ? "true" : "false");
-    });
-    var done = state.disc[b].mais !== null && state.disc[b].menos !== null;
-    var status = document.getElementById("discStatus" + b);
-    status.textContent = done ? "completo" : "pendente";
-    status.className = "disc-status " + (done ? "complete" : "incomplete");
+function goTo(step){
+  STEPS.forEach(function(s){ $(s).hidden=(s!==step); }); atual=step;
+  $("progressShell").hidden=(step==="step-apresentacao"); progress();
+  try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){window.scrollTo(0,0);}
+}
+function nCount(t){ return fila.filter(function(q){return q.tipo===t;}).length; }
+function progress(){
+  var nd=discFila.length, nf=nCount("fit"), nc=nCount("cg"), total=1+nd+nf+nc+1, pos=0, rot="";
+  if(atual==="step-cadastro"){ pos=0; rot="Seus dados"; }
+  else if(atual==="step-q"){
+    pos=1+i; var q=fila[i];
+    if(q.tipo==="disc") rot="Perfil comportamental · pergunta "+(i+1)+" de "+nd;
+    else if(q.tipo==="fit") rot="Fit cultural · pergunta "+(i-nd+1)+" de "+nf;
+    else rot="Perguntas da vaga · pergunta "+(i-nd-nf+1)+" de "+nc;
   }
-
-  var likertContainer = document.getElementById("likertContainer");
-  LIKERT_ITEMS.forEach(function (text, li) {
-    var box = document.createElement("div");
-    box.className = "likert";
-    var scaleHtml = "";
-    for (var v = 1; v <= 5; v++) {
-      scaleHtml += '<button type="button" class="likert-opt" data-l="' + li + '" data-v="' + v + '" aria-pressed="false">' + v + '</button>';
+  else if(atual==="step-revisao"){ pos=total-1; rot="Revisão e envio"; }
+  else if(atual==="step-fim"){ pos=total-1; rot="Concluído"; }
+  var pct=Math.round(pos/(total-1)*100);
+  $("progressFill").style.width=pct+"%"; $("progressPct").textContent=pct+"%"; $("progressStepLabel").textContent=rot;
+}
+function setError(f,e,bad){ var a=$(f), b=$(e); if(a) a.classList.toggle("invalid",bad); if(b) b.classList.toggle("show",bad); }
+function validCadastro(){
+  var nome=$("f-nome").value.trim(), email=$("f-email").value.trim(), tel=$("f-telefone").value.trim(), vaga=sel.value;
+  var nomeOk=/^[A-Za-zÀ-ÿ]+(\s[A-Za-zÀ-ÿ]+)+$/.test(nome), emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  var d=tel.replace(/\D/g,""), telOk=d.length>=10&&d.length<=11, vagaOk=vaga!=="";
+  setError("f-nome","err-nome",!nomeOk); setError("f-email","err-email",!emailOk);
+  setError("f-telefone","err-telefone",!telOk); setError("f-vaga","err-vaga",!vagaOk);
+  return nomeOk&&emailOk&&telOk&&vagaOk;
+}
+document.addEventListener("input",function(e){
+  if(e.target&&e.target.id==="f-telefone"){
+    var v=e.target.value.replace(/\D/g,"").slice(0,11);
+    if(v.length>6){ v="("+v.slice(0,2)+") "+v.slice(2,7)+(v.length>7?"-"+v.slice(7):""); }
+    else if(v.length>2){ v="("+v.slice(0,2)+") "+v.slice(2); }
+    e.target.value=v;
+  }
+});
+function montarFila(){
+  fila = discFila.slice();
+  banco.questions.forEach(function(q){ fila.push({tipo:"fit", id:q.id, value:q.value, text:q.text, options:q.options}); });
+  if(banco.conhecimento) banco.conhecimento.questions.forEach(function(q){ fila.push({tipo:"cg", id:q.id, value:q.value, text:q.text, options:q.options}); });
+}
+function respDe(q){ return q.tipo==="disc" ? respDisc[q.id] : respFit[q.id]; }
+function render(){
+  var q=fila[i], box=$("q-box"); box.innerHTML="";
+  var et=q.tipo==="disc"?"Etapa 2":q.tipo==="fit"?"Etapa 3":"Etapa 4";
+  $("q-eyebrow").textContent=et;
+  $("q-titulo").textContent=q.tipo==="disc"?"Perfil comportamental":q.tipo==="fit"?"Fit cultural":"Perguntas da vaga";
+  $("q-lede").textContent=q.tipo==="disc"?"Escolha a alternativa que mais combina com o seu jeito natural de agir no trabalho. Não existe resposta certa ou errada."
+    :q.tipo==="fit"?"Agora, pense em situações reais de trabalho e escolha a opção mais próxima de como você agiria."
+    :"Para finalizar, algumas perguntas sobre a vaga e o dia a dia da função. Responda com base na sua experiência.";
+  var b=document.createElement("div"); b.className="question";
+  var t=document.createElement("div"); t.className="qtext"; t.textContent=q.text; b.appendChild(t);
+  var opts=document.createElement("div"); opts.className="options";
+  var atualResp=respDe(q);
+  q.options.forEach(function(o,k){
+    var l=document.createElement("label"); l.className="option";
+    var inp=document.createElement("input"); inp.type="radio"; inp.name="q"+i; inp.value=k;
+    if(atualResp && atualResp.k===k){ inp.checked=true; l.classList.add("checked"); }
+    inp.addEventListener("change",function(){
+      var r={k:k,label:o.label,valor:(q.tipo==="disc"?o.dim:o.score)};
+      if(q.tipo==="disc") respDisc[q.id]=r; else respFit[q.id]=r;
+      opts.querySelectorAll(".option").forEach(function(x){x.classList.remove("checked");}); l.classList.add("checked");
+      $("e-q").classList.remove("show");
+    });
+    var s=document.createElement("span"); s.className="txt"; s.textContent=o.label;
+    l.appendChild(inp); l.appendChild(s); opts.appendChild(l);
+  });
+  b.appendChild(opts); box.appendChild(b);
+  $("b-cont").textContent=(i===fila.length-1)?"Concluir":"Continuar";
+  $("e-q").classList.remove("show"); progress();
+}
+function escapeHtml(str){ var d=document.createElement("div"); d.textContent=str; return d.innerHTML; }
+function buildSummary(){
+  var list=$("summary-list"); list.innerHTML="";
+  [["Nome",$("f-nome").value.trim()],["E-mail",$("f-email").value.trim()],["Telefone",$("f-telefone").value.trim()],["Vaga pretendida",sel.options[sel.selectedIndex].textContent]].forEach(function(r){
+    var row=document.createElement("div"); row.className="summary-row";
+    row.innerHTML='<span class="k">'+r[0]+'</span><span class="v">'+escapeHtml(r[1])+'</span>'; list.appendChild(row);
+  });
+}
+function generateId(){
+  if(window.crypto && typeof window.crypto.randomUUID==="function") return window.crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){ var r=Math.random()*16|0, v=c==="x"?r:(r&0x3|0x8); return v.toString(16); });
+}
+function collectPayload(){
+  var discAnswers={}, discScores={D:0,I:0,S:0,C:0};
+  DISC.forEach(function(q){
+    var r=respDisc[q.id];
+    if(r){ discAnswers[q.id]={tema:q.tema, dimensao:r.valor, respostaSelecionada:r.label}; discScores[r.valor]=(discScores[r.valor]||0)+1; }
+  });
+  function lista(tipo){ return fila.filter(function(q){return q.tipo===tipo;}).map(function(q){
+    var r=respFit[q.id];
+    return {perguntaId:q.id, valorCultural:q.value, pergunta:q.text, respostaSelecionada:r?r.label:"", criterioPontuacao:r?Number(r.valor):null};
+  }); }
+  return {
+    responseId:generateId(), timestamp:new Date().toISOString(), formVersion:FORM_VERSION,
+    candidate:{nome:$("f-nome").value.trim(), email:$("f-email").value.trim(), telefone:$("f-telefone").value.trim(),
+               vagaPretendida:sel.options[sel.selectedIndex].textContent, vagaCodigo:bancoCod},
+    disc:{version:DISC_VERSION, answers:discAnswers, scores:discScores},
+    fitCultural:{version:banco.version, answers:lista("fit")},
+    perguntasVaga:{version:banco.conhecimento?banco.conhecimento.version:"", answers:lista("cg")}
+  };
+}
+function submitApplication(){
+  if(submitting||submitted) return;
+  var ok=$("f-declaro").checked; $("err-declaro").classList.toggle("show",!ok); if(!ok) return;
+  $("submit-error").classList.remove("show");
+  if(ENDPOINT.indexOf("https://")!==0){
+    $("submit-error-text").textContent="O envio ainda não foi configurado pela equipe de RH. Tente novamente mais tarde ou fale com atendimento@techlocbr.com.br.";
+    $("submit-error").classList.add("show"); return;
+  }
+  submitting=true; var btn=$("btn-submit"); btn.disabled=true;
+  $("submit-label").innerHTML='<span class="spinner"></span> Enviando...';
+  lastPayload=lastPayload||collectPayload();
+  function finish(success,msg){
+    submitting=false; btn.disabled=false; $("submit-label").textContent="Enviar formulário";
+    if(success){
+      submitted=true; $("conf-nome").textContent=lastPayload.candidate.nome||"candidato(a)";
+      $("conf-vaga").textContent=lastPayload.candidate.vagaPretendida||"-"; $("conf-id").textContent=lastPayload.responseId;
+      goTo("step-fim");
+    } else {
+      if(msg) $("submit-error-text").textContent=msg;
+      $("submit-error").classList.add("show");
     }
-    box.innerHTML = '<p class="stmt">' + (li + 1) + '. ' + text + '</p><div class="likert-scale">' + scaleHtml + '</div>' +
-      '<div class="likert-caption"><span>Discordo totalmente</span><span>Concordo totalmente</span></div>';
-    likertContainer.appendChild(box);
-  });
-
-  likertContainer.addEventListener("click", function (e) {
-    var btn = e.target.closest(".likert-opt");
-    if (!btn) return;
-    var li = parseInt(btn.dataset.l, 10), v = parseInt(btn.dataset.v, 10);
-    state.likert[li] = v;
-    var box = likertContainer.children[li];
-    box.querySelectorAll(".likert-opt").forEach(function (o) {
-      o.setAttribute("aria-pressed", parseInt(o.dataset.v, 10) === v ? "true" : "false");
+  }
+  var ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var prazo=ctl?window.setTimeout(function(){ctl.abort();},20000):null;
+  var corpo=JSON.stringify(lastPayload);
+  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:corpo,signal:ctl?ctl.signal:undefined})
+    .then(function(r){ return r.json().catch(function(){return null;}); })
+    .then(function(d){ if(prazo) window.clearTimeout(prazo); if(d && d.status==="erro"){ finish(false,d.mensagem||null); } else { finish(true); } })
+    .catch(function(){
+      if(prazo) window.clearTimeout(prazo);
+      fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:corpo})
+        .then(function(){ finish(true); }).catch(function(){ finish(false); });
     });
-    updateAll();
-  });
-
-  // identification
-  document.getElementById("nome").addEventListener("input", function (e) { state.nome = e.target.value; updateAll(); });
-  document.getElementById("whats").addEventListener("input", function (e) { state.whats = e.target.value; updateAll(); });
-  document.getElementById("email").addEventListener("input", function (e) { state.email = e.target.value; updateAll(); });
-  document.getElementById("vagaGrid").addEventListener("click", function (e) {
-    var card = e.target.closest(".vaga-card");
-    if (!card) return;
-    state.vaga = card.dataset.vaga;
-    document.querySelectorAll(".vaga-card").forEach(function (c) { c.setAttribute("aria-pressed", c === card ? "true" : "false"); });
-    updateAll();
-  });
-
-  ["open1", "open2"].forEach(function (id) {
-    var el = document.getElementById(id);
-    var counter = document.getElementById(id + "Count");
-    el.addEventListener("input", function () {
-      state[id] = el.value;
-      counter.textContent = el.value.length;
-      updateAll();
-    });
-  });
-
-  function identComplete() {
-    return state.nome.trim().length > 1 && state.vaga && state.whats.trim().length >= 8 && /\S+@\S+\.\S+/.test(state.email);
-  }
-  function discComplete() {
-    return state.disc.every(function (d) { return d.mais !== null && d.menos !== null; });
-  }
-  function fitComplete() {
-    return state.likert.every(function (v) { return v !== null; }) && state.open1.trim().length >= 10 && state.open2.trim().length >= 10;
-  }
-
-  function computeDiscCounts() {
-    var counts = { D: 0, I: 0, S: 0, C: 0 };
-    state.disc.forEach(function (d, bi) {
-      if (d.mais !== null) counts[DISC_BLOCKS[bi][d.mais][1]]++;
-    });
-    return counts;
-  }
-  function computeFitScore() {
-    var sum = state.likert.reduce(function (a, v) { return a + (v || 0); }, 0);
-    return Math.round((sum / (LIKERT_ITEMS.length * 5)) * 100);
-  }
-  function dominantProfile(counts) {
-    var max = Math.max(counts.D, counts.I, counts.S, counts.C);
-    return Object.keys(counts).filter(function (k) { return counts[k] === max && max > 0; }).join("/");
-  }
-
-  var jumpList = document.getElementById("jumpList");
-  var sections = [
-    { id: "sec-ident", label: "Identificação", check: identComplete },
-    { id: "sec-disc", label: "Perfil comportamental (DISC)", check: discComplete },
-    { id: "sec-fit", label: "Fit cultural", check: fitComplete }
-  ];
-
-  function renderJumpList() {
-    jumpList.innerHTML = "";
-    sections.forEach(function (s) {
-      var done = s.check();
-      var item = document.createElement("div");
-      item.className = "jump-item";
-      item.innerHTML = '<span>' + s.label + '</span><span class="tag ' + (done ? "done" : "pending") + '">' + (done ? "completo" : "pendente") + '</span>';
-      item.addEventListener("click", function () { document.getElementById(s.id).scrollIntoView({ behavior: "smooth", block: "start" }); });
-      jumpList.appendChild(item);
-    });
-  }
-
-  function buildGoogleFormUrl(counts, profile, fitScore) {
-    var params = new URLSearchParams();
-    params.set("usp", "pp_url");
-    params.set("entry." + ENTRY.nome, state.nome);
-    params.set("entry." + ENTRY.vaga, VAGA_LABELS[state.vaga] || state.vaga);
-    params.set("entry." + ENTRY.whats, state.whats);
-    params.set("entry." + ENTRY.email, state.email);
-    state.disc.forEach(function (d, bi) {
-      params.set("entry." + ENTRY.disc[bi][0], DISC_BLOCKS[bi][d.mais][0]);
-      params.set("entry." + ENTRY.disc[bi][1], DISC_BLOCKS[bi][d.menos][0]);
-    });
-    state.likert.forEach(function (v, li) {
-      params.set("entry." + ENTRY.fit[li], String(v));
-    });
-    params.set("entry." + ENTRY.aberta1, state.open1);
-    params.set("entry." + ENTRY.aberta2, state.open2);
-    return GOOGLE_FORM_BASE_URL + "?" + params.toString();
-  }
-
-  var submitBtn = document.getElementById("submitBtn");
-  var reviewSummary = document.getElementById("reviewSummary");
-
-  function renderSummary() {
-    var allDone = identComplete() && discComplete() && fitComplete();
-    submitBtn.disabled = !allDone;
-    reviewSummary.hidden = !allDone;
-  }
-
-  var progressFill = document.getElementById("progressFill");
-  var progressText = document.getElementById("progressText");
-  var progressStep = document.getElementById("progressStep");
-
-  function updateProgress() {
-    var doneCount = sections.filter(function (s) { return s.check(); }).length;
-    var pct = Math.round((doneCount / sections.length) * 100);
-    progressFill.style.width = pct + "%";
-    progressText.textContent = pct + "% concluído";
-    progressStep.textContent = "Etapa " + Math.min(doneCount + 1, 4) + " de 4";
-  }
-
-  function updateAll() {
-    renderJumpList();
-    renderSummary();
-    updateProgress();
-  }
-
-  function submitToGoogleFormSilently(counts, profile, fitScore) {
-    var formActionUrl = GOOGLE_FORM_BASE_URL.replace("/viewform", "/formResponse");
-    var form = document.createElement("form");
-    form.action = formActionUrl;
-    form.method = "POST";
-    form.target = "hiddenFormFrame";
-    form.style.display = "none";
-
-    function addField(entryId, value) {
-      var input = document.createElement("input");
-      input.type = "hidden";
-      input.name = "entry." + entryId;
-      input.value = value;
-      form.appendChild(input);
-    }
-
-    addField(ENTRY.nome, state.nome);
-    addField(ENTRY.vaga, VAGA_LABELS[state.vaga] || state.vaga);
-    addField(ENTRY.whats, state.whats);
-    addField(ENTRY.email, state.email);
-    state.disc.forEach(function (d, bi) {
-      addField(ENTRY.disc[bi][0], DISC_BLOCKS[bi][d.mais][0]);
-      addField(ENTRY.disc[bi][1], DISC_BLOCKS[bi][d.menos][0]);
-    });
-    state.likert.forEach(function (v, li) {
-      addField(ENTRY.fit[li], String(v));
-    });
-    addField(ENTRY.aberta1, state.open1);
-    addField(ENTRY.aberta2, state.open2);
-
-    document.body.appendChild(form);
-    form.submit();
-    setTimeout(function () { form.remove(); }, 4000);
-  }
-
-  var successMessage = document.getElementById("successMessage");
-  var fallbackNote = document.getElementById("fallbackNote");
-  var fallbackLink = document.getElementById("fallbackLink");
-
-  submitBtn.addEventListener("click", function () {
-    var counts = computeDiscCounts();
-    var profile = dominantProfile(counts);
-    var fitScore = computeFitScore();
-    var formUrl = buildGoogleFormUrl(counts, profile, fitScore);
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Enviando...";
-
-    submitToGoogleFormSilently(counts, profile, fitScore);
-
-    setTimeout(function () {
-      submitBtn.hidden = true;
-      successMessage.hidden = false;
-      fallbackLink.href = formUrl;
-      fallbackNote.hidden = false;
-    }, 900);
-  });
-
-  updateAll();
+}
+$("b-start").addEventListener("click",function(){ goTo("step-cadastro"); });
+$("b-cad-voltar").addEventListener("click",function(){ goTo("step-apresentacao"); });
+$("b-cad-cont").addEventListener("click",function(){
+  if(!validCadastro()) return;
+  if(bancoCod!==sel.value){ bancoCod=sel.value; banco=BANCOS[bancoCod]; respFit={}; lastPayload=null; }
+  montarFila(); i=0; goTo("step-q"); render();
+});
+$("b-cont").addEventListener("click",function(){
+  var q=fila[i];
+  if(!respDe(q)){ $("e-q").classList.add("show"); return; }
+  if(i<fila.length-1){ i++; render(); window.scrollTo(0,0); }
+  else { lastPayload=null; buildSummary(); goTo("step-revisao"); }
+});
+$("b-voltar").addEventListener("click",function(){ if(i>0){ i--; render(); window.scrollTo(0,0);} else { goTo("step-cadastro"); } });
+$("b-rev-voltar").addEventListener("click",function(){ i=fila.length-1; goTo("step-q"); render(); });
+$("btn-submit").addEventListener("click",submitApplication);
+goTo("step-apresentacao");
 })();
-</script>
+</script></body></html>
